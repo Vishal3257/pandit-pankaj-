@@ -176,17 +176,27 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright Line */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-temple-border pt-4 text-center text-xs text-temple-text/80 sm:flex-row sm:text-left">
+        {/* Bottom Copyright & Credit Line */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-temple-border pt-4 pr-12 text-center text-xs text-temple-text/80 sm:flex-row sm:pr-14 sm:text-left">
           <p className="font-hindi font-semibold text-temple-maroon">
             {t(UI_LABELS.jaiMataDi)} — {t(PANDIT_INFO.name)}
           </p>
+
           <p>
             {`Copyright ${currentYear} - `}
             {t({
-              hi: "सर्वाधिकार सुरक्षित।",
-              en: "All rights reserved.",
-            })}
+              hi: "सर्वाधिकार सुरक्षित",
+              en: "All rights reserved",
+            })}{" "}
+            <span className="mx-1.5">|</span>
+            <a
+              href="https://www.prisminfotechsolution.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-temple-maroon underline decoration-temple-gold underline-offset-2 transition hover:text-temple-saffron-dark"
+            >
+              Designed by Prism Infotech Solution
+            </a>
           </p>
         </div>
       </div>

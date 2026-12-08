@@ -1,47 +1,39 @@
 import type { Metadata } from "next";
-import { Noto_Serif_Devanagari, Poppins } from "next/font/google";
+import { Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { TopBar } from "@/components/layout/TopBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
-import { PANDIT_INFO } from "@/data/templeData";
 
-const notoSerifDevanagari = Noto_Serif_Devanagari({
+const devanagariFont = Noto_Sans_Devanagari({
   subsets: ["devanagari", "latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-noto-serif",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-hindi",
+  display: "swap",
 });
 
-const poppins = Poppins({
+const sansFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
+  variable: "--font-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default:
-      "पंडित पंकज शर्मा | माँ बगलामुखी मंदिर नलखेड़ा - पूजा एवं हवन बुकिंग (Pandit Pankaj Sharma)",
-    template: "%s | पंडित पंकज शर्मा - नलखेड़ा",
+    default: "पंडित पंकज शर्मा | माँ बगलामुखी मंदिर, नलखेड़ा",
+    template: "%s | पंडित पंकज शर्मा",
   },
   description:
-    "माँ बगलामुखी मंदिर नलखेड़ा में पंडित पंकज शर्मा (7+ वर्ष अनुभव, उज्जैन कर्मकांड) द्वारा सामान्य हवन, विशेष हवन, महाविशेष ललिता त्रिपुरसुंदरी हवन एवं 108 जड़ी-बूटी लाल मिर्च हवन की बुकिंग।",
-  keywords: [
-    "Pandit Pankaj Sharma Nalkheda",
-    "पंडित पंकज शर्मा नलखेड़ा",
-    "Maa Baglamukhi Mandir Nalkheda Havan",
-    "Lal Mirch Havan 108 Jadi Buti",
-    "Lalita Tripurasundari Havan Nalkheda",
-    "Ujjain Karmakand Pandit",
-  ],
-  openGraph: {
-    title: "पंडित पंकज शर्मा | माँ बगलामुखी मंदिर नलखेड़ा",
-    description:
-      "वैदिक पूजा, हवन एवं विशेष अनुष्ठान — सामान्य हवन, विशेष हवन, महाविशेष हवन एवं लाल मिर्च हवन।",
-    type: "website",
-    locale: "hi_IN",
+    "माँ बगलामुखी मंदिर, नलखेड़ा में पंडित पंकज शर्मा जी द्वारा पूजा, हवन, विशेष अनुष्ठान एवं वैदिक मार्गदर्शन।",
+  icons: {
+    icon: [
+      { url: "/logo.jpg", type: "image/jpeg" },
+      { url: "/logo.jpg", rel: "shortcut icon" },
+    ],
+    apple: [{ url: "/logo.jpg" }],
   },
 };
 
@@ -50,36 +42,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "HinduTemple",
-    name: `${PANDIT_INFO.name.hi} - ${PANDIT_INFO.templeName.hi}`,
-    alternateName: `${PANDIT_INFO.name.en} - ${PANDIT_INFO.templeName.en}`,
-    telephone: [PANDIT_INFO.primaryPhone, PANDIT_INFO.secondaryPhone],
-    sameAs: [PANDIT_INFO.instagram],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Nalkheda",
-      addressRegion: "MP",
-      addressCountry: "IN",
-    },
-  };
-
   return (
     <html
       lang="hi"
-      className={`${notoSerifDevanagari.variable} ${poppins.variable}`}
+      className={`${devanagariFont.variable} ${sansFont.variable}`}
     >
-      <body className="min-h-screen bg-temple-bg text-temple-text antialiased selection:bg-temple-saffron selection:text-white">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+      <body className="min-h-screen overflow-x-hidden bg-temple-bg font-sans text-temple-text antialiased selection:bg-temple-gold/30 selection:text-temple-maroon">
         <LanguageProvider>
-          <TopBar />
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
+          <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-hidden">
+            <TopBar />
+            <Navbar />
+            <main className="w-full max-w-full flex-1 overflow-x-hidden">
+              {children}
+            </main>
+            <Footer />
+          </div>
           <FloatingWhatsApp />
         </LanguageProvider>
       </body>

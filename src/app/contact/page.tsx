@@ -12,18 +12,20 @@ interface FaqItem {
   answer: LocalizedString;
 }
 
-const SERVICE_OPTIONS: { value: string; label: LocalizedString }[] = [
-  {
-    value: "puja",
-    label: { hi: "पूजा सेवाएं", en: "Puja Services" },
-  },
+const TOPIC_OPTIONS: { value: string; label: LocalizedString }[] = [
   {
     value: "samanya-havan",
-    label: { hi: "सामान्य हवन (₹2,500)", en: "Samanya Havan (₹2,500)" },
+    label: {
+      hi: "सामान्य हवन (₹2,500)",
+      en: "Samanya Havan (₹2,500)",
+    },
   },
   {
     value: "vishesh-havan",
-    label: { hi: "विशेष हवन (₹5,600)", en: "Vishesh Havan (₹5,600)" },
+    label: {
+      hi: "विशेष हवन (₹5,600)",
+      en: "Vishesh Havan (₹5,600)",
+    },
   },
   {
     value: "mahavishesh-havan",
@@ -40,10 +42,17 @@ const SERVICE_OPTIONS: { value: string; label: LocalizedString }[] = [
     },
   },
   {
-    value: "kundli-muhurat",
+    value: "baglamukhi-puja",
     label: {
-      hi: "जन्मकुंडली एवं शुभ मुहूर्त मार्गदर्शन",
-      en: "Kundli & Muhurat Guidance",
+      hi: "माँ बगलामुखी पूजा एवं विशेष अनुष्ठान",
+      en: "Maa Baglamukhi Puja & Special Ritual",
+    },
+  },
+  {
+    value: "kundli-darshan",
+    label: {
+      hi: "दर्शन / जन्मकुंडली / शुभ मुहूर्त पूछताछ",
+      en: "Darshan / Kundli / Muhurat Inquiry",
     },
   },
 ];
@@ -67,8 +76,8 @@ const FAQ_ITEMS: FaqItem[] = [
       en: "What details are needed for a Havan or ritual?",
     },
     answer: {
-      hi: "संकल्प के लिए भक्त का पूरा नाम, गोत्र (यदि ज्ञात हो), इच्छित तिथि तथा विशेष मनोकामना/उद्देश्य की जानकारी साझा की जाती है।",
-      en: "Devotee name, Gotra (if known), preferred date, and specific Sankalp or purpose are shared for the ritual.",
+      hi: "संकल्प के लिए यजमान का पूरा नाम, शहर/राज्य, अपेक्षित तिथि तथा अपनी समस्या या विशेष संकल्प साझा किया जा सकता है।",
+      en: "Yajman's full name, city/state, preferred date, and inquiry or Sankalp can be shared.",
     },
   },
   {
@@ -123,10 +132,12 @@ function SafeContactImg({
 export default function ContactPage() {
   const { locale, t } = useLanguage();
 
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [service, setService] = useState("puja");
-  const [message, setMessage] = useState("");
+  const [yajmanName, setYajmanName] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [cityState, setCityState] = useState("");
+  const [expectedDate, setExpectedDate] = useState("");
+  const [topic, setTopic] = useState("");
+  const [problemNote, setProblemNote] = useState("");
   const [openFaqId, setOpenFaqId] = useState<string | null>("faq-1");
 
   const mapQuery = encodeURIComponent(
@@ -135,9 +146,7 @@ export default function ContactPage() {
   const mapEmbedSrc = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
   const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
-  const selectedServiceLabel =
-    SERVICE_OPTIONS.find((opt) => opt.value === service)?.label ||
-    SERVICE_OPTIONS[0].label;
+  const selectedTopicLabel = TOPIC_OPTIONS.find((opt) => opt.value === topic)?.label;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -145,20 +154,26 @@ export default function ContactPage() {
     const lines =
       locale === "hi"
         ? [
-            `जय माँ बगलामुखी!`,
+            "जय माँ बगलामुखी!",
             `पंडित पंकज शर्मा जी (${PANDIT_INFO.templeName.hi})`,
-            name.trim() ? `नाम: ${name.trim()}` : "",
-            phone.trim() ? `मोबाइल: ${phone.trim()}` : "",
-            `सेवा: ${t(selectedServiceLabel)}`,
-            message.trim() ? `संदेश: ${message.trim()}` : "",
+            yajmanName.trim() ? `यजमान का पूरा नाम: ${yajmanName.trim()}` : "",
+            mobile.trim() ? `व्हाट्सएप / मोबाइल नंबर: +91 ${mobile.trim()}` : "",
+            cityState.trim() ? `शहर व राज्य: ${cityState.trim()}` : "",
+            expectedDate ? `अपेक्षित तिथि: ${expectedDate}` : "",
+            selectedTopicLabel
+              ? `हवन / अनुष्ठान / पूछताछ का विषय: ${t(selectedTopicLabel)}`
+              : "",
+            problemNote.trim() ? `समस्या / प्रश्न: ${problemNote.trim()}` : "",
           ]
         : [
-            `Jai Maa Baglamukhi!`,
+            "Jai Maa Baglamukhi!",
             `Pandit Pankaj Sharma Ji (${PANDIT_INFO.templeName.en})`,
-            name.trim() ? `Name: ${name.trim()}` : "",
-            phone.trim() ? `Phone: ${phone.trim()}` : "",
-            `Service: ${t(selectedServiceLabel)}`,
-            message.trim() ? `Message: ${message.trim()}` : "",
+            yajmanName.trim() ? `Yajman Full Name: ${yajmanName.trim()}` : "",
+            mobile.trim() ? `WhatsApp / Mobile: +91 ${mobile.trim()}` : "",
+            cityState.trim() ? `City & State: ${cityState.trim()}` : "",
+            expectedDate ? `Expected Date: ${expectedDate}` : "",
+            selectedTopicLabel ? `Topic: ${t(selectedTopicLabel)}` : "",
+            problemNote.trim() ? `Problem / Question: ${problemNote.trim()}` : "",
           ];
 
     const finalMsg = lines.filter(Boolean).join("\n");
@@ -170,7 +185,7 @@ export default function ContactPage() {
 
   return (
     <div className="w-full max-w-full overflow-x-hidden bg-temple-bg">
-      {/* 1. REFERENCE-INSPIRED HERO BANNER */}
+      {/* 1. HERO BANNER */}
       <section className="relative overflow-hidden border-b-2 border-temple-gold bg-gradient-to-r from-[#FFFDF7] via-[#FFF6DC] to-[#FFE7B0] py-7 sm:py-12">
         <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-12">
           <div className="text-center lg:col-span-7 lg:text-left">
@@ -190,8 +205,8 @@ export default function ContactPage() {
 
             <p className="mt-1.5 font-hindi text-xs font-bold leading-relaxed text-temple-text/90 sm:text-base">
               {t({
-                hi: "माँ बगलामुखी की कृपा से हमसे जुड़ें और पूजा, हवन व शुभ मुहूर्त के लिए मार्गदर्शन प्राप्त करें।",
-                en: "Connect with Maa Baglamukhi's grace for Puja, Havan, and Muhurat guidance.",
+                hi: "माँ बगलामुखी की कृपा से हमसे जुड़ें और हवन, अनुष्ठान व शुभ मुहूर्त के लिए मार्गदर्शन प्राप्त करें।",
+                en: "Connect with Maa Baglamukhi's grace for Havan, rituals, and Muhurat guidance.",
               })}
             </p>
 
@@ -283,96 +298,173 @@ export default function ContactPage() {
           </a>
         </section>
 
-        {/* 3. FORM + PANDIT JI MESSAGE + GOOGLE MAP */}
+        {/* 3. UPDATED YAJMAN FORM + PANDIT JI MESSAGE + GOOGLE MAP */}
         <section className="mt-10 grid items-start gap-6 lg:grid-cols-12">
-          {/* Left: Inquiry Form */}
-          <div className="rounded-3xl border-2 border-temple-border bg-temple-surface p-5 shadow-2xs sm:p-7 lg:col-span-6">
+          {/* Left: Yajman Inquiry & Booking Form */}
+          <div className="rounded-3xl border-2 border-temple-gold bg-temple-surface p-5 shadow-xs sm:p-7 lg:col-span-6">
             <div className="text-center">
               <h2 className="font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-2xl">
-                🪷 {t({ hi: "संदेश भेजें", en: "Send a Message" })} 🪷
+                🪷{" "}
+                {t({
+                  hi: "पूजन / हवन संपर्क फॉर्म",
+                  en: "Puja / Havan Inquiry Form",
+                })}{" "}
+                🪷
               </h2>
               <p className="mt-1 text-xs text-temple-text/80 sm:text-sm">
                 {t({
-                  hi: "अपनी जानकारी और प्रश्न यहाँ लिखें, हम शीघ्र ही संपर्क करेंगे।",
-                  en: "Share your details and inquiry below to connect on WhatsApp.",
+                  hi: "अपना विवरण भरें, संदेश सीधे WhatsApp पर तैयार होकर खुल जाएगा।",
+                  en: "Fill in your details to send your request directly via WhatsApp.",
                 })}
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+              {/* 1. Yajman Full Name */}
               <div>
-                <label className="block text-xs font-bold text-temple-maroon">
-                  {t({ hi: "आपका नाम *", en: "Your Name *" })}
+                <label className="block font-hindi text-xs font-bold text-temple-maroon sm:text-sm">
+                  {t({ hi: "यजमान का पूरा नाम *", en: "Yajman Full Name *" })}
                 </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={t({
-                    hi: "अपना पूरा नाम लिखें",
-                    en: "Enter your full name",
+                <div className="mt-1 flex items-center gap-2 rounded-xl border border-temple-gold/80 bg-white px-3.5 py-2.5 focus-within:border-temple-saffron">
+                  <span className="text-sm text-temple-saffron-dark">👤</span>
+                  <input
+                    type="text"
+                    required
+                    value={yajmanName}
+                    onChange={(e) => setYajmanName(e.target.value)}
+                    placeholder={t({
+                      hi: "उदा: रमेश चंद्र शर्मा",
+                      en: "Ex: Ramesh Chandra Sharma",
+                    })}
+                    className="w-full bg-transparent text-sm text-temple-text outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* 2. WhatsApp / Mobile Number */}
+              <div>
+                <label className="block font-hindi text-xs font-bold text-temple-maroon sm:text-sm">
+                  {t({
+                    hi: "व्हाट्सएप / मोबाइल नंबर *",
+                    en: "WhatsApp / Mobile Number *",
                   })}
-                  className="mt-1 w-full rounded-xl border border-temple-border bg-white px-4 py-2.5 text-sm text-temple-text outline-none transition focus:border-temple-saffron"
-                />
+                </label>
+                <div className="mt-1 flex items-center gap-2 rounded-xl border border-temple-gold/80 bg-white px-3.5 py-2.5 focus-within:border-temple-saffron">
+                  <span className="border-r border-temple-border pr-2.5 text-sm font-bold text-temple-maroon">
+                    +91
+                  </span>
+                  <input
+                    type="tel"
+                    required
+                    value={mobile}
+                    onChange={(e) => setMobile(e.target.value)}
+                    placeholder="9876543210"
+                    className="w-full bg-transparent text-sm text-temple-text outline-none"
+                  />
+                </div>
               </div>
 
+              {/* 3. City & State */}
               <div>
-                <label className="block text-xs font-bold text-temple-maroon">
-                  {t({ hi: "मोबाइल नंबर *", en: "Mobile Number *" })}
+                <label className="block font-hindi text-xs font-bold text-temple-maroon sm:text-sm">
+                  {t({ hi: "आपका शहर व राज्य", en: "Your City & State" })}
+                </label>
+                <div className="mt-1 flex items-center gap-2 rounded-xl border border-temple-gold/80 bg-white px-3.5 py-2.5 focus-within:border-temple-saffron">
+                  <span className="text-sm text-temple-saffron-dark">📍</span>
+                  <input
+                    type="text"
+                    value={cityState}
+                    onChange={(e) => setCityState(e.target.value)}
+                    placeholder={t({
+                      hi: "उदा: इंदौर / जयपुर / दिल्ली",
+                      en: "Ex: Indore / Jaipur / Delhi",
+                    })}
+                    className="w-full bg-transparent text-sm text-temple-text outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* 4. Expected Date (Optional) */}
+              <div>
+                <label className="block font-hindi text-xs font-bold text-temple-maroon sm:text-sm">
+                  {t({
+                    hi: "अपेक्षित तिथि (वैकल्पिक)",
+                    en: "Expected Date (Optional)",
+                  })}
                 </label>
                 <input
-                  type="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91 98XXX XXXXX"
-                  className="mt-1 w-full rounded-xl border border-temple-border bg-white px-4 py-2.5 text-sm text-temple-text outline-none transition focus:border-temple-saffron"
+                  type="date"
+                  value={expectedDate}
+                  onChange={(e) => setExpectedDate(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-temple-gold/80 bg-white px-3.5 py-2.5 text-sm text-temple-text outline-none focus:border-temple-saffron"
                 />
               </div>
 
+              {/* 5. Havan / Anushthan / Inquiry Topic */}
               <div>
-                <label className="block text-xs font-bold text-temple-maroon">
-                  {t({ hi: "सेवा का चयन करें", en: "Select Service" })}
+                <label className="block font-hindi text-xs font-bold text-temple-maroon sm:text-sm">
+                  {t({
+                    hi: "हवन / अनुष्ठान / पूछताछ का विषय *",
+                    en: "Topic of Havan / Ritual / Inquiry *",
+                  })}
                 </label>
-                <select
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-temple-border bg-white px-4 py-2.5 text-sm text-temple-text outline-none transition focus:border-temple-saffron"
-                >
-                  {SERVICE_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {t(opt.label)}
+                <div className="mt-1 flex items-center gap-2 rounded-xl border border-temple-gold/80 bg-white px-3.5 py-2.5 focus-within:border-temple-saffron">
+                  <span className="text-sm text-temple-saffron-dark">🔥</span>
+                  <select
+                    required
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    className="w-full bg-transparent text-sm text-temple-text outline-none"
+                  >
+                    <option value="">
+                      {t({
+                        hi: "-- कृपया हवन / अनुष्ठान / पूछताछ का विषय चुनें --",
+                        en: "-- Please select Havan / Ritual / Inquiry topic --",
+                      })}
                     </option>
-                  ))}
-                </select>
+                    {TOPIC_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {t(opt.label)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
+              {/* 6. Problem or Question (Optional) */}
               <div>
-                <label className="block text-xs font-bold text-temple-maroon">
-                  {t({ hi: "आपका संदेश / संकल्प", en: "Your Message / Sankalp" })}
-                </label>
-                <textarea
-                  rows={3}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder={t({
-                    hi: "पूजा, हवन तिथि या अन्य प्रश्न यहाँ लिखें...",
-                    en: "Write your Puja/Havan date or inquiry...",
+                <label className="block font-hindi text-xs font-bold text-temple-maroon sm:text-sm">
+                  {t({
+                    hi: "अपनी समस्या अथवा प्रश्न लिखें (वैकल्पिक)",
+                    en: "Write Your Problem or Question (Optional)",
                   })}
-                  className="mt-1 w-full rounded-xl border border-temple-border bg-white px-4 py-2.5 text-sm text-temple-text outline-none transition focus:border-temple-saffron"
-                />
+                </label>
+                <div className="mt-1 flex items-start gap-2 rounded-xl border border-temple-gold/80 bg-white px-3.5 py-2.5 focus-within:border-temple-saffron">
+                  <span className="mt-0.5 text-sm text-temple-saffron-dark">
+                    📝
+                  </span>
+                  <textarea
+                    rows={3}
+                    value={problemNote}
+                    onChange={(e) => setProblemNote(e.target.value)}
+                    placeholder={t({
+                      hi: "कृपया अपनी समस्या, कोर्ट केस, शत्रु बाधा अथवा दर्शन संबंधी कोई विशेष प्रश्न यहाँ लिखें...",
+                      en: "Please write your problem, legal/obstacle concern, or Darshan/Puja question here...",
+                    })}
+                    className="w-full bg-transparent text-sm text-temple-text outline-none"
+                  />
+                </div>
               </div>
 
               <button
                 type="submit"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E57C0E] via-temple-saffron to-temple-gold px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:brightness-95"
               >
-                <span>📨</span>
+                <WhatsAppIcon className="h-5 w-5" />
                 <span>
                   {t({
-                    hi: "संदेश भेजें (WhatsApp)",
-                    en: "Send Message (WhatsApp)",
+                    hi: "संदेश भेजें (WhatsApp) →",
+                    en: "Send Message (WhatsApp) →",
                   })}
                 </span>
               </button>

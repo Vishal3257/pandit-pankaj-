@@ -1,0 +1,636 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import { LocalizedString, useLanguage } from "@/context/LanguageContext";
+import { PANDIT_INFO, UI_LABELS } from "@/data/templeData";
+import { getWhatsAppBookingUrl } from "@/utils/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/SocialIcons";
+
+type GalleryCategory =
+  | "all"
+  | "pandit-ji"
+  | "pandit-shrdhalu"
+  | "havan"
+  | "puja"
+  | "mandir";
+
+interface GalleryPhoto {
+  id: string;
+  src: string;
+  fallbacks: string[];
+  category: Exclude<GalleryCategory, "all">;
+  badge: LocalizedString;
+  title: LocalizedString;
+  subtitle: LocalizedString;
+  isPortrait?: boolean;
+}
+
+const GALLERY_ITEMS: GalleryPhoto[] = [
+  {
+    id: "p-1",
+    src: "/media/pandit/pandit-1.jpg",
+    fallbacks: ["/logo.jpg"],
+    category: "pandit-ji",
+    badge: { hi: "पंडित जी", en: "Pandit Ji" },
+    title: {
+      hi: "पंडित पंकज शर्मा जी — वैदिक साधना",
+      en: "Pandit Pankaj Sharma Ji — Vedic Sadhna",
+    },
+    subtitle: {
+      hi: "माँ बगलामुखी मंदिर, नलखेड़ा के पूज्य पंडित पंकज शर्मा जी।",
+      en: "Revered Pandit Pankaj Sharma Ji at Maa Baglamukhi Temple, Nalkheda.",
+    },
+    isPortrait: true,
+  },
+  {
+    id: "p-2",
+    src: "/media/pandit/pandit-2.jpg",
+    fallbacks: ["/media/pandit/pandit-1.jpg", "/logo.jpg"],
+    category: "pandit-ji",
+    badge: { hi: "पंडित जी", en: "Pandit Ji" },
+    title: {
+      hi: "पंडित पंकज शर्मा जी — पीतांबर दर्शन",
+      en: "Pandit Pankaj Sharma Ji — Darshan",
+    },
+    subtitle: {
+      hi: "धार्मिक सेवा एवं शास्त्रानुसार मार्गदर्शन के लिए समर्पित।",
+      en: "Dedicated to spiritual service and Vedic guidance.",
+    },
+    isPortrait: true,
+  },
+  {
+    id: "p-3",
+    src: "/media/pandit/pandit-3.jpg",
+    fallbacks: ["/media/pandit/pandit-1.jpg", "/logo.jpg"],
+    category: "pandit-ji",
+    badge: { hi: "पंडित जी", en: "Pandit Ji" },
+    title: {
+      hi: "पंडित पंकज शर्मा जी — नलखेड़ा धाम",
+      en: "Pandit Pankaj Sharma Ji — Nalkheda Dham",
+    },
+    subtitle: {
+      hi: "उज्जैन कर्मकांड प्रशिक्षित एवं 7+ वर्षों का अनुष्ठान अनुभव।",
+      en: "Ujjain-trained Vedic priest with 7+ years of experience.",
+    },
+    isPortrait: true,
+  },
+  {
+    id: "p-4",
+    src: "/media/pandit/pandit-4.jpg",
+    fallbacks: ["/media/pandit/pandit-1.jpg", "/logo.jpg"],
+    category: "pandit-shrdhalu",
+    badge: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+    title: {
+      hi: "माँ बगलामुखी मंदिर परिसर में पंडित जी एवं भक्तगण",
+      en: "Pandit Ji & Devotees at Temple Premises",
+    },
+    subtitle: {
+      hi: "नलखेड़ा मंदिर दर्शन एवं श्रद्धालुओं के साथ पावन क्षण।",
+      en: "Sacred darshan moments with devotees at Nalkheda.",
+    },
+  },
+  {
+    id: "ps-1",
+    src: "/media/gallery/gallery-1.jpg",
+    fallbacks: ["/media/pandit/pandit-2.jpg", "/logo.jpg"],
+    category: "pandit-shrdhalu",
+    badge: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+    title: {
+      hi: "पंडित पंकज शर्मा जी के साथ श्रद्धालु परिवार",
+      en: "Devotee Family with Pandit Pankaj Sharma Ji",
+    },
+    subtitle: {
+      hi: "माँ बगलामुखी आशीर्वाद एवं दर्शन स्मृति।",
+      en: "Sacred blessings and darshan memory.",
+    },
+  },
+  {
+    id: "ps-2",
+    src: "/media/gallery/gallery-2.jpg",
+    fallbacks: ["/media/pandit/pandit-3.jpg", "/logo.jpg"],
+    category: "pandit-shrdhalu",
+    badge: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+    title: {
+      hi: "वैदिक पुरोहितगण एवं श्रद्धालु आशीर्वाद",
+      en: "Vedic Priests & Devotee Blessings",
+    },
+    subtitle: {
+      hi: "पीतांबर वस्त्र एवं पारंपरिक आध्यात्मिक सेवा।",
+      en: "Traditional attire and sacred guidance.",
+    },
+  },
+  {
+    id: "ps-3",
+    src: "/media/gallery/gallery-4.jpg",
+    fallbacks: ["/media/pandit/pandit-4.jpg", "/logo.jpg"],
+    category: "pandit-shrdhalu",
+    badge: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+    title: {
+      hi: "अनुष्ठान उपरांत श्रद्धालुओं के साथ पावन क्षण",
+      en: "Sacred Moment with Devotees After Ritual",
+    },
+    subtitle: {
+      hi: "नलखेड़ा में पूजन संपन्न होने की स्मृति।",
+      en: "Cherished moment after completing rituals at Nalkheda.",
+    },
+  },
+  {
+    id: "hv-1",
+    src: "/media/gallery/gallery-6.jpg",
+    fallbacks: ["/media/havan/havan-1.jpg", "/media/havan/havan-2.jpg"],
+    category: "havan",
+    badge: { hi: "हवन यज्ञ", en: "Havan Yagya" },
+    title: {
+      hi: "हवन कुंड, अग्नि एवं दिव्य सामग्री",
+      en: "Havan Kund, Sacred Fire & Offerings",
+    },
+    subtitle: {
+      hi: "शास्त्रोक्त मंत्रोच्चार एवं जड़ी-बूटियों के साथ हवन।",
+      en: "Havan performed with Vedic chanting and sacred items.",
+    },
+  },
+  {
+    id: "hv-2",
+    src: "/media/gallery/gallery-5.jpg",
+    fallbacks: ["/media/havan/havan-2.jpg", "/media/havan/havan-1.jpg"],
+    category: "havan",
+    badge: { hi: "हवन यज्ञ", en: "Havan Yagya" },
+    title: {
+      hi: "हवन वेदी एवं विशेष संकल्प व्यवस्था",
+      en: "Havan Altar & Sacred Sankalp Setup",
+    },
+    subtitle: {
+      hi: "माँ बगलामुखी साधना हेतु व्यवस्थित हवन कुंड।",
+      en: "Structured Havan setup for Maa Baglamukhi worship.",
+    },
+  },
+  {
+    id: "hv-3",
+    src: "/media/gallery/gallery-3.jpg",
+    fallbacks: ["/media/havan/havan-1.jpg", "/media/mandir/mandir-1.jpg"],
+    category: "havan",
+    badge: { hi: "हवन एवं श्रद्धालु", en: "Havan & Devotees" },
+    title: {
+      hi: "हवन कुंड के समीप श्रद्धालु एवं आहुति",
+      en: "Devotees & Offerings Around Havan Kund",
+    },
+    subtitle: {
+      hi: "भक्तों की श्रद्धा के साथ विशेष हवन अनुष्ठान।",
+      en: "Special Havan ritual with devotees.",
+    },
+  },
+  {
+    id: "pj-1",
+    src: "/media/services/mata-baglamukhi.jpg",
+    fallbacks: ["/media/mandir/mandir-1.jpg", "/logo.jpg"],
+    category: "puja",
+    badge: { hi: "पूजा अनुष्ठान", en: "Puja Ritual" },
+    title: {
+      hi: "माँ बगलामुखी दिव्य पूजन स्वरूप",
+      en: "Sacred Form of Maa Baglamukhi",
+    },
+    subtitle: {
+      hi: "शक्ति, विजय एवं कृपा हेतु पूजन।",
+      en: "Worship for strength and divine grace.",
+    },
+  },
+  {
+    id: "pj-2",
+    src: "/media/services/puja-samagri.jpg",
+    fallbacks: ["/media/havan/havan-1.jpg", "/logo.jpg"],
+    category: "puja",
+    badge: { hi: "पूजा सामग्री", en: "Puja Samagri" },
+    title: {
+      hi: "शुद्ध वैदिक पूजा थाल एवं सामग्री",
+      en: "Pure Vedic Puja Thali & Items",
+    },
+    subtitle: {
+      hi: "पारंपरिक पूजन सामग्री एवं दीप।",
+      en: "Traditional sacred items and lamp.",
+    },
+  },
+  {
+    id: "pj-3",
+    src: "/media/services/kundli-vishleshan.jpg",
+    fallbacks: ["/media/services/rudraksha-ratna.jpg", "/logo.jpg"],
+    category: "puja",
+    badge: { hi: "ज्योतिष एवं रुद्राक्ष", en: "Jyotish & Rudraksha" },
+    title: {
+      hi: "जन्मकुंडली एवं रुद्राक्ष मार्गदर्शन",
+      en: "Kundli & Rudraksha Guidance",
+    },
+    subtitle: {
+      hi: "शुभ मुहूर्त एवं जीवन मार्गदर्शन।",
+      en: "Auspicious Muhurat and guidance.",
+    },
+  },
+  {
+    id: "md-1",
+    src: "/media/mandir/mandir-1.jpg",
+    fallbacks: ["/media/mandir/mandir-2.jpg", "/logo.jpg"],
+    category: "mandir",
+    badge: { hi: "मंदिर दर्शन", en: "Temple Darshan" },
+    title: {
+      hi: "माँ बगलामुखी मंदिर, नलखेड़ा दर्शन",
+      en: "Maa Baglamukhi Temple, Nalkheda",
+    },
+    subtitle: {
+      hi: "नलखेड़ा सिद्धपीठ मंदिर की पावन झलक।",
+      en: "Sacred glimpse of Nalkheda Siddhapeeth.",
+    },
+  },
+  {
+    id: "md-2",
+    src: "/media/mandir/mandir-2.jpg",
+    fallbacks: ["/media/mandir/mandir-3.jpg", "/media/mandir/mandir-1.jpg"],
+    category: "mandir",
+    badge: { hi: "मंदिर दर्शन", en: "Temple Darshan" },
+    title: {
+      hi: "सिद्धपीठ प्रांगण एवं शिखर दर्शन",
+      en: "Siddhapeeth Courtyard & Shikhar",
+    },
+    subtitle: {
+      hi: "आस्था और भक्ति का दिव्य धाम।",
+      en: "Sacred temple premises at Nalkheda.",
+    },
+  },
+];
+
+const FILTER_TABS: { key: GalleryCategory; label: LocalizedString }[] = [
+  { key: "all", label: { hi: "सभी फोटो", en: "All Photos" } },
+  { key: "pandit-ji", label: { hi: "पंडित जी", en: "Pandit Ji" } },
+  {
+    key: "pandit-shrdhalu",
+    label: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+  },
+  { key: "havan", label: { hi: "हवन यज्ञ", en: "Havan Yagya" } },
+  { key: "puja", label: { hi: "पूजा अनुष्ठान", en: "Puja Rituals" } },
+  { key: "mandir", label: { hi: "मंदिर दर्शन", en: "Temple Darshan" } },
+];
+
+function SmartGalleryImg({
+  src,
+  fallbacks = [],
+  alt,
+  className = "",
+}: {
+  src: string;
+  fallbacks?: string[];
+  alt: string;
+  className?: string;
+}) {
+  const queue = useMemo(() => {
+    const base = src.replace(/\.(jpg|jpeg|png|webp)$/i, "");
+    const extVariants = [
+      src,
+      `${base}.jpg`,
+      `${base}.jpeg`,
+      `${base}.png`,
+      `${base}.webp`,
+      ...fallbacks,
+      "/logo.jpg",
+    ];
+    return Array.from(new Set(extVariants.filter(Boolean)));
+  }, [src, fallbacks]);
+
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    setIdx(0);
+  }, [src]);
+
+  const currentSrc = queue[idx] || "/logo.jpg";
+
+  return (
+    <img
+      src={currentSrc}
+      alt={alt}
+      onError={() => {
+        if (idx < queue.length - 1) {
+          setIdx((prev) => prev + 1);
+        }
+      }}
+      className={className}
+    />
+  );
+}
+
+export default function GalleryPage() {
+  const { locale, t } = useLanguage();
+  const [activeTab, setActiveTab] = useState<GalleryCategory>("all");
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [lightboxItem, setLightboxItem] = useState<GalleryPhoto | null>(null);
+
+  const sliderPhotos = useMemo(
+    () => [
+      GALLERY_ITEMS[0], // pandit-1
+      GALLERY_ITEMS[1], // pandit-2
+      GALLERY_ITEMS[2], // pandit-3
+      GALLERY_ITEMS[3], // pandit-4
+      GALLERY_ITEMS[7], // havan-1
+      GALLERY_ITEMS[8], // havan-2
+      GALLERY_ITEMS[10], // mata-baglamukhi
+      GALLERY_ITEMS[13], // mandir-1
+    ],
+    []
+  );
+
+  const filteredPhotos = useMemo(() => {
+    if (activeTab === "all") return GALLERY_ITEMS;
+    return GALLERY_ITEMS.filter((item) => item.category === activeTab);
+  }, [activeTab]);
+
+  const activeSlide =
+    sliderPhotos[slideIndex % sliderPhotos.length] || sliderPhotos[0];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % sliderPhotos.length);
+    }, 4200);
+    return () => window.clearInterval(timer);
+  }, [sliderPhotos.length]);
+
+  const handlePrevSlide = () => {
+    setSlideIndex(
+      (prev) => (prev - 1 + sliderPhotos.length) % sliderPhotos.length
+    );
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev + 1) % sliderPhotos.length);
+  };
+
+  return (
+    <div className="w-full max-w-full overflow-x-hidden bg-temple-bg">
+      {/* 1. RICH EDITORIAL HERO BANNER */}
+      <section className="relative overflow-hidden border-b-2 border-temple-gold bg-gradient-to-r from-[#FFFDF7] via-[#FFF6DC] to-[#FFE7B0] py-7 sm:py-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-12">
+          <div className="text-center lg:col-span-7 lg:text-left">
+            <p className="font-hindi text-xs font-bold text-temple-saffron-dark sm:text-sm">
+              {t({
+                hi: "— ॥ हमारी दिव्य झलकियां ॥ —",
+                en: "— || Our Sacred Glimpses || —",
+              })}
+            </p>
+
+            <h1 className="mt-1 font-hindi text-3xl font-bold leading-normal text-temple-maroon sm:text-5xl">
+              {t({ hi: "गैलरी", en: "Gallery" })}
+            </h1>
+
+            <p className="mt-1.5 font-hindi text-xs font-bold leading-relaxed text-temple-text/90 sm:text-base">
+              {t({
+                hi: "पंडित पंकज शर्मा जी, श्रद्धालु परिवार, हवन यज्ञ, पूजा अनुष्ठान और मंदिर दर्शन की संपूर्ण झलकियां।",
+                en: "Complete glimpses of Pandit Pankaj Sharma Ji, devotees, Havan Yagya, Puja rituals, and temple darshan.",
+              })}
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+              <a
+                href="#gallery-slider"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E57C0E] via-temple-saffron to-temple-gold px-5 py-2 text-xs font-bold text-white shadow-2xs transition hover:brightness-95 sm:text-sm"
+              >
+                <span>
+                  {t({
+                    hi: "फोटो स्लाइडर देखें →",
+                    en: "View Photo Slider →",
+                  })}
+                </span>
+              </a>
+              <span className="rounded-full border border-temple-gold bg-white/90 px-3.5 py-1.5 text-xs font-bold text-temple-maroon">
+                {GALLERY_ITEMS.length} {t({ hi: "दिव्य चित्र", en: "Photos" })}
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative overflow-hidden rounded-3xl border-2 border-temple-gold bg-white shadow-md">
+              <SmartGalleryImg
+                src={PANDIT_INFO.media.mandirBanner}
+                fallbacks={["/media/pandit/pandit-4.jpg", "/logo.jpg"]}
+                alt={t(PANDIT_INFO.templeName)}
+                className="h-52 w-full object-cover object-center saturate-110 contrast-105 sm:h-64"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#5C1D0C]/80 via-[#5C1D0C]/30 to-transparent px-4 py-2.5 text-left">
+                <p className="font-hindi text-xs font-bold text-[#FFE59E] sm:text-sm">
+                  {t(PANDIT_INFO.templeName)}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-3 py-8 sm:px-6 sm:py-10">
+        {/* 2. FULL-COVER ANIMATED SHOWCASE SLIDER */}
+        <section id="gallery-slider" className="scroll-mt-24">
+          <div className="overflow-hidden rounded-3xl border-2 border-temple-gold bg-temple-surface shadow-sm">
+            <div className="grid items-stretch gap-0 lg:grid-cols-12">
+              <div className="relative min-h-[280px] overflow-hidden bg-[#FFF4DC] sm:min-h-[390px] lg:col-span-7">
+                <SmartGalleryImg
+                  key={activeSlide.id}
+                  src={activeSlide.src}
+                  fallbacks={activeSlide.fallbacks}
+                  alt={t(activeSlide.title)}
+                  className={`h-72 w-full object-cover transition-all duration-700 sm:h-96 ${
+                    activeSlide.isPortrait ? "object-top" : "object-center"
+                  }`}
+                />
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#5C1D0C]/35 via-transparent to-transparent" />
+
+                <button
+                  type="button"
+                  onClick={handlePrevSlide}
+                  aria-label="Previous slide"
+                  className="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-temple-gold bg-white/95 text-lg font-bold text-temple-maroon shadow transition hover:scale-105"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Next slide"
+                  className="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-temple-gold bg-white/95 text-lg font-bold text-temple-maroon shadow transition hover:scale-105"
+                >
+                  ›
+                </button>
+              </div>
+
+              <div className="flex flex-col justify-between bg-gradient-to-b from-[#FFFDF7] to-[#FFF6DC] p-5 sm:p-7 lg:col-span-5">
+                <div>
+                  <span className="inline-block rounded-full border border-temple-gold bg-white px-3 py-1 text-xs font-bold text-temple-saffron-dark shadow-2xs">
+                    {t(activeSlide.badge)}
+                  </span>
+
+                  <h2 className="mt-3 font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-2xl">
+                    {t(activeSlide.title)}
+                  </h2>
+
+                  <p className="mt-2 text-xs leading-relaxed text-temple-text/85 sm:text-sm">
+                    {t(activeSlide.subtitle)}
+                  </p>
+                </div>
+
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxItem(activeSlide)}
+                    className="rounded-full bg-gradient-to-r from-[#E57C0E] via-temple-saffron to-temple-gold px-5 py-2 text-xs font-bold text-white shadow-2xs transition hover:brightness-95 sm:text-sm"
+                  >
+                    {t({ hi: "पूरी बड़ी फोटो देखें", en: "View Full Photo" })}
+                  </button>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {sliderPhotos.map((item, idx) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setSlideIndex(idx)}
+                        aria-label={`Slide ${idx + 1}`}
+                        className={`h-2.5 rounded-full transition-all duration-300 ${
+                          idx === slideIndex
+                            ? "w-7 bg-temple-saffron"
+                            : "w-2.5 bg-temple-border hover:bg-temple-gold"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. CATEGORY FILTER BAR & CLEAN GALLERY GRID */}
+        <section className="mt-10">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            {FILTER_TABS.map((tab) => {
+              const isActive = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 sm:px-5 sm:text-sm ${
+                    isActive
+                      ? "bg-gradient-to-r from-[#E57C0E] via-temple-saffron to-temple-gold text-white shadow-sm"
+                      : "border border-temple-border bg-temple-card text-temple-maroon hover:bg-temple-surface"
+                  }`}
+                >
+                  {t(tab.label)}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredPhotos.map((photo) => (
+              <div
+                key={photo.id}
+                onClick={() => setLightboxItem(photo)}
+                className="group cursor-pointer overflow-hidden rounded-2xl border-2 border-temple-border bg-temple-card shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-temple-gold hover:shadow-md"
+              >
+                <div className="relative overflow-hidden bg-[#FFFDF7]">
+                  <SmartGalleryImg
+                    src={photo.src}
+                    fallbacks={photo.fallbacks}
+                    alt={t(photo.title)}
+                    className={`h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-72 ${
+                      photo.isPortrait ? "object-top" : "object-center"
+                    }`}
+                  />
+                  <span className="absolute top-2.5 left-2.5 rounded-full border border-white/80 bg-temple-maroon/85 px-2.5 py-0.5 text-[11px] font-bold text-[#FFE59E]">
+                    {t(photo.badge)}
+                  </span>
+                </div>
+
+                <div className="border-t border-temple-border/70 p-4">
+                  <h3 className="font-hindi text-base font-bold text-temple-maroon">
+                    {t(photo.title)}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-temple-text/80">
+                    {t(photo.subtitle)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. BOTTOM GOLDEN CTA BAR */}
+        <section className="mt-12 rounded-3xl border border-temple-gold bg-gradient-to-r from-[#FFF3D1] via-[#FFF9EA] to-[#FFE9BA] p-5 text-center shadow-xs sm:flex sm:items-center sm:justify-between sm:px-7 sm:py-5 sm:text-left">
+          <div>
+            <h2 className="font-hindi text-xl font-bold text-temple-maroon sm:text-2xl">
+              {t({
+                hi: "दिव्य क्षणों का हिस्सा बनें...",
+                en: "Be a Part of Sacred Moments...",
+              })}
+            </h2>
+            <p className="mt-1 text-xs font-medium text-temple-text/85 sm:text-sm">
+              {t({
+                hi: "माँ बगलामुखी की कृपा से पूजा या हवन बुकिंग के लिए संपर्क करें।",
+                en: "Connect for Puja or Havan booking with Maa Baglamukhi's blessings.",
+              })}
+            </p>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-0">
+            <a
+              href={getWhatsAppBookingUrl(locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E57C0E] via-temple-saffron to-temple-gold px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-95 sm:text-sm"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>{t(UI_LABELS.whatsappConnect)}</span>
+            </a>
+            <a
+              href={`tel:${PANDIT_INFO.primaryPhone}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-temple-saffron bg-white px-4 py-2.5 text-xs font-bold text-temple-maroon transition hover:bg-temple-card sm:text-sm"
+            >
+              <span>📞</span>
+              <span>{t(UI_LABELS.callNow)}</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      {/* LIGHTBOX MODAL */}
+      {lightboxItem && (
+        <div
+          onClick={() => setLightboxItem(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl overflow-hidden rounded-3xl border-2 border-temple-gold bg-temple-bg shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-temple-border bg-temple-card px-4 py-3">
+              <p className="font-hindi text-sm font-bold text-temple-maroon sm:text-base">
+                {t(lightboxItem.title)}
+              </p>
+              <button
+                type="button"
+                onClick={() => setLightboxItem(null)}
+                className="rounded-lg border border-temple-border bg-white px-2.5 py-1 text-xs font-bold text-temple-maroon"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="flex items-center justify-center bg-black/95 p-2">
+              <SmartGalleryImg
+                src={lightboxItem.src}
+                fallbacks={lightboxItem.fallbacks}
+                alt={t(lightboxItem.title)}
+                className="max-h-[72vh] w-full object-contain"
+              />
+            </div>
+            <div className="p-4 text-xs text-temple-text/90 sm:text-sm">
+              {t(lightboxItem.subtitle)}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-temple-bg: #FFFDF7;
+  --color-temple-surface: #FDF6E7;
+  --color-temple-card: #FFF4DC;
+  --color-temple-border: #F3D399;
+  --color-temple-saffron: #F38B1C;
+  --color-temple-saffron-dark: #D9730D;
+  --color-temple-gold: #F9B934;
+  --color-temple-maroon: #5C1D0C;
+  --color-temple-text: #3D2314;
+  --color-temple-whatsapp: #25D366;
+
+  --font-hindi: var(--font-noto-serif), Georgia, serif;
+  --font-sans: var(--font-poppins), Arial, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FFFDF7;
+  color: #3D2314;
+  font-family: var(--font-sans);
+}
+
+@keyframes mantraMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-mantra-marquee {
+  display: inline-flex;
+  width: max-content;
+  animation: mantraMarquee 24s linear infinite;
+}
+
+.animate-mantra-marquee:hover {
+  animation-play-state: paused;
 }

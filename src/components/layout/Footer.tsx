@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { PANDIT_INFO, UI_LABELS } from "@/data/templeData";
@@ -10,6 +10,11 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/shared/SocialIcons";
 export function Footer() {
   const { locale, t } = useLanguage();
   const [logoError, setLogoError] = useState(false);
+  const [currentYear, setCurrentYear] = useState(2026);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   const quickLinks = [
     { href: "/", label: UI_LABELS.nav.home },
@@ -20,8 +25,6 @@ export function Footer() {
     { href: "/testimonials", label: UI_LABELS.nav.testimonials },
     { href: "/contact", label: UI_LABELS.nav.contact },
   ];
-
-  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="relative mt-12 w-full overflow-hidden border-t-2 border-temple-gold bg-gradient-to-b from-[#FFFDF7] via-[#FFF6DC] to-[#FFEAB8] text-temple-text">
@@ -179,7 +182,7 @@ export function Footer() {
             {t(UI_LABELS.jaiMataDi)} — {t(PANDIT_INFO.name)}
           </p>
           <p>
-            &copy; {currentYear}{" "}
+            {`Copyright ${currentYear} - `}
             {t({
               hi: "सर्वाधिकार सुरक्षित।",
               en: "All rights reserved.",

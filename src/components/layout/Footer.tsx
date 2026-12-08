@@ -179,7 +179,7 @@ export function Footer() {
             {t(UI_LABELS.jaiMataDi)} — {t(PANDIT_INFO.name)}
           </p>
           <p>
-            {"\u00A9"} {currentYear}{" "}
+            &copy; {currentYear}{" "}
             {t({
               hi: "सर्वाधिकार सुरक्षित।",
               en: "All rights reserved.",

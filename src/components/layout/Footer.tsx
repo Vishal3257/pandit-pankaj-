@@ -21,6 +21,8 @@ export function Footer() {
     { href: "/contact", label: UI_LABELS.nav.contact },
   ];
 
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="relative mt-12 w-full overflow-hidden border-t-2 border-temple-gold bg-gradient-to-b from-[#FFFDF7] via-[#FFF6DC] to-[#FFEAB8] text-temple-text">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
@@ -177,7 +179,7 @@ export function Footer() {
             {t(UI_LABELS.jaiMataDi)} — {t(PANDIT_INFO.name)}
           </p>
           <p>
-            © {new Date().getFullYear()}{" "}
+            {"\u00A9"} {currentYear}{" "}
             {t({
               hi: "सर्वाधिकार सुरक्षित।",
               en: "All rights reserved.",

@@ -30,12 +30,12 @@ const HAVAN_PACKAGES: HavanPackageItem[] = [
       en: "For peace, positive energy, and divine blessings",
     },
     dakshinaLabel: { hi: "कुल हवन दक्षिणा", en: "Total Havan Dakshina" },
-    dakshinaValue: { hi: "₹2,500", en: "₹2,500" },
+    dakshinaValue: { hi: "₹2,850", en: "₹2,850" },
     duration: { hi: "लगभग 1 घंटा", en: "Approx. 1 Hour" },
     highlights: [
       {
-        hi: "कुल हवन दक्षिणा ₹2,500 (संकल्प एवं सामान्य हवन सहित)",
-        en: "Total Havan Dakshina ₹2,500 (including Sankalp & Samanya Havan)",
+        hi: "कुल हवन दक्षिणा ₹2,850 (संकल्प एवं सामान्य हवन सहित)",
+        en: "Total Havan Dakshina ₹2,850 (including Sankalp & Samanya Havan)",
       },
       {
         hi: "वैदिक मंत्रोच्चार के साथ विधिवत पूजन व आहुति",
@@ -56,12 +56,12 @@ const HAVAN_PACKAGES: HavanPackageItem[] = [
       en: "For task accomplishment, growth, and obstacle removal",
     },
     dakshinaLabel: { hi: "कुल हवन दक्षिणा", en: "Total Havan Dakshina" },
-    dakshinaValue: { hi: "₹2,850", en: "₹2,850" },
+    dakshinaValue: { hi: "₹5,600", en: "₹5,600" },
     duration: { hi: "लगभग 1.5 घंटे", en: "Approx. 1.5 Hours" },
     highlights: [
       {
-        hi: "कुल हवन दक्षिणा ₹2,850 (विशेष संकल्प एवं हवन सहित)",
-        en: "Total Havan Dakshina ₹2,850 (including special Sankalp & Havan)",
+        hi: "कुल हवन दक्षिणा ₹5,600 (विशेष संकल्प एवं हवन सहित)",
+        en: "Total Havan Dakshina ₹5,600 (including special Sankalp & Havan)",
       },
       {
         hi: "शास्त्रानुसार आहुति एवं वैदिक पूजन",
@@ -105,23 +105,23 @@ const HAVAN_PACKAGES: HavanPackageItem[] = [
   },
   {
     id: "lal-mirch-tantrokt",
-    tag: { hi: "विशेष तांत्रोक्त हवन", en: "Special Tantrokt Havan" },
+    tag: { hi: "51 जड़ी-बूटी • विशेष तांत्रोक्त हवन", en: "51 Herbs • Special Tantrokt Havan" },
     featuredBadge: { hi: "विशेष अनुशंसित", en: "Recommended" },
     title: {
       hi: "लाल मिर्च तांत्रोक्त हवन",
       en: "Lal Mirch Tantrokt Havan",
     },
     subtitle: {
-      hi: "सामान्य हवन सहित विशेष लाल मिर्च तांत्रोक्त हवन",
-      en: "Special Lal Mirch Tantrokt Havan along with Samanya Havan",
+      hi: "51 जड़ी-बूटी एवं सामान्य हवन सहित विशेष लाल मिर्च तांत्रोक्त हवन",
+      en: "Special Lal Mirch Tantrokt Havan with 51 herbs & Samanya Havan",
     },
     dakshinaLabel: { hi: "कुल हवन दक्षिणा", en: "Total Havan Dakshina" },
     dakshinaValue: { hi: "₹11,700", en: "₹11,700" },
     duration: { hi: "लगभग 2 घंटे", en: "Approx. 2 Hours" },
     highlights: [
       {
-        hi: "सामान्य हवन सहित विशेष लाल मिर्च तांत्रोक्त हवन",
-        en: "Special Lal Mirch Tantrokt Havan including Samanya Havan",
+        hi: "51 जड़ी-बूटी व सामान्य हवन सहित विशेष लाल मिर्च तांत्रोक्त हवन",
+        en: "Special Lal Mirch Tantrokt Havan with 51 herbs & Samanya Havan",
       },
       {
         hi: "कुल हवन दक्षिणा ₹11,700",
@@ -135,15 +135,15 @@ const HAVAN_PACKAGES: HavanPackageItem[] = [
   },
   {
     id: "lalita-tripursundari-mahavishesh",
-    tag: { hi: "51 व 108 जड़ी-बूटी युक्त", en: "With 51 & 108 Herbs" },
+    tag: { hi: "108 जड़ी-बूटी युक्त", en: "With 108 Herbs" },
     featuredBadge: { hi: "महाविशेष अनुष्ठान", en: "Grand Ritual" },
     title: {
       hi: "ललिता त्रिपुरसुंदरी महाविशेष हवन",
       en: "Lalita Tripurasundari Mahavishesh Havan",
     },
     subtitle: {
-      hi: "51 जड़ी-बूटी एवं 108 जड़ी-बूटी के साथ वैदिक महाविशेष हवन",
-      en: "Vedic Mahavishesh Havan with 51 herbs and 108 sacred herbs",
+      hi: "108 जड़ी-बूटी के साथ वैदिक महाविशेष हवन",
+      en: "Vedic Mahavishesh Havan with 108 sacred herbs",
     },
     dakshinaLabel: { hi: "दक्षिणा एवं विधि", en: "Dakshina & Details" },
     dakshinaValue: {
@@ -153,8 +153,8 @@ const HAVAN_PACKAGES: HavanPackageItem[] = [
     duration: { hi: "2 घंटा / ढाई घंटे", en: "2 Hours / 2.5 Hours" },
     highlights: [
       {
-        hi: "51 जड़ी-बूटी के साथ एवं 108 जड़ी-बूटी दोनों विधि से सम्पन्न",
-        en: "Performed with both 51 herbs and 108 sacred herbs",
+        hi: "108 जड़ी-बूटी के साथ वैदिक विधि से सम्पन्न",
+        en: "Performed traditionally with 108 sacred herbs",
       },
       {
         hi: "अवधि: 2 घंटा / ढाई घंटे — अन्य हवन से अंतर व विधि जानने हेतु कॉल पर बात करें",

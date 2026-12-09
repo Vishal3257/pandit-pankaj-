@@ -1,42 +1,33 @@
 ﻿"use client";
 
+import React from "react";
 import { LocalizedString, useLanguage } from "@/context/LanguageContext";
 
 interface SectionHeadingProps {
+  eyebrow?: LocalizedString;
   title: LocalizedString;
   subtitle?: LocalizedString;
-  centered?: boolean;
 }
 
 export function SectionHeading({
+  eyebrow,
   title,
   subtitle,
-  centered = true,
 }: SectionHeadingProps) {
   const { t } = useLanguage();
 
   return (
-    <div className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <div
-        className={`flex items-center gap-3 ${
-          centered ? "justify-center" : "justify-start"
-        }`}
-      >
-        <span className="h-0.5 w-8 rounded-full bg-temple-gold sm:w-12" />
-        <span className="text-lg text-temple-saffron" aria-hidden="true">
-          🪷
-        </span>
-        <h2 className="font-hindi text-2xl font-bold text-temple-maroon sm:text-3xl">
-          {t(title)}
-        </h2>
-        <span className="text-lg text-temple-saffron" aria-hidden="true">
-          🪷
-        </span>
-        <span className="h-0.5 w-8 rounded-full bg-temple-gold sm:w-12" />
-      </div>
-
+    <div className="mb-6 text-center">
+      {eyebrow && (
+        <p className="font-hindi text-xs font-bold text-temple-saffron-dark sm:text-sm">
+          {t(eyebrow)}
+        </p>
+      )}
+      <h2 className="mt-1 font-hindi text-2xl font-bold text-temple-maroon sm:text-3xl">
+        {t(title)}
+      </h2>
       {subtitle && (
-        <p className="mt-2.5 text-sm text-temple-text/85 sm:text-base">
+        <p className="mx-auto mt-1 max-w-2xl font-hindi text-xs text-temple-text/80 sm:text-sm">
           {t(subtitle)}
         </p>
       )}

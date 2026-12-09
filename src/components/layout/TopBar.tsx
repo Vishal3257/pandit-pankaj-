@@ -1,31 +1,42 @@
 ﻿"use client";
 
+import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
+import { PANDIT_INFO, UI_LABELS } from "@/data/templeData";
 
 export function TopBar() {
-  const { t } = useLanguage();
-
-  const mantraText = t({
-    hi: "॥ ॐ ह्लीं बगलामुखी सर्वदुष्टानां वाचं मुखं पदं स्तम्भय जिह्वां कीलय बुद्धिं विनाशय ह्लीं ॐ स्वाहा ॥",
-    en: "|| Om Hleem Baglamukhi Sarvadushtanam Vacham Mukham Padam Stambhaya Jihvam Keelaya Buddhim Vinashaya Hleem Om Swaha ||",
-  });
+  const { locale, setLocale, t } = useLanguage();
 
   return (
-    <div className="w-full overflow-hidden border-b border-temple-border/80 bg-gradient-to-r from-temple-surface via-temple-card to-temple-surface text-[11px] text-temple-maroon sm:text-xs">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-1.5 sm:px-6">
-        {/* Continuous Running Mantra */}
-        <div className="min-w-0 flex-1 overflow-hidden">
-          <div className="animate-mantra-marquee font-hindi font-bold text-temple-saffron-dark">
-            <span className="mx-6 whitespace-nowrap">{mantraText}</span>
-            <span className="mx-6 whitespace-nowrap">{mantraText}</span>
-            <span className="mx-6 whitespace-nowrap">{mantraText}</span>
-            <span className="mx-6 whitespace-nowrap">{mantraText}</span>
-          </div>
-        </div>
+    <div className="w-full border-b border-temple-border bg-[#FFF6DC] text-temple-maroon">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
+        <p className="truncate font-hindi text-[11px] font-bold sm:text-xs">
+          {t(UI_LABELS.mantraStrip[0])} • {t(PANDIT_INFO.location)}
+        </p>
 
-        <div className="shrink-0">
-          <LanguageSwitcher />
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setLocale("hi")}
+            className={`rounded-lg px-2.5 py-0.5 font-hindi text-xs font-bold transition ${
+              locale === "hi"
+                ? "bg-temple-maroon text-white"
+                : "bg-white text-temple-maroon hover:bg-[#FFF3D1]"
+            }`}
+          >
+            हिन्दी
+          </button>
+          <button
+            type="button"
+            onClick={() => setLocale("en")}
+            className={`rounded-lg px-2.5 py-0.5 text-xs font-bold transition ${
+              locale === "en"
+                ? "bg-temple-maroon text-white"
+                : "bg-white text-temple-maroon hover:bg-[#FFF3D1]"
+            }`}
+          >
+            English
+          </button>
         </div>
       </div>
     </div>

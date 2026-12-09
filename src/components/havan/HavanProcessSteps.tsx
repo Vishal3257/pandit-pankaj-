@@ -1,45 +1,31 @@
 ﻿"use client";
 
-import { LocalizedString, useLanguage } from "@/context/LanguageContext";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
-interface StepItem {
-  step: string;
-  title: LocalizedString;
-  desc: LocalizedString;
-}
-
-const STEPS: StepItem[] = [
+const STEPS = [
   {
     step: "1",
-    title: { hi: "संकल्प", en: "Sankalp" },
+    title: { hi: "संकल्प एवं परामर्श", en: "Sankalp & Consultation" },
     desc: {
-      hi: "भक्त के नाम, गोत्र एवं मनोकामना के साथ संकल्प लिया जाता है।",
-      en: "Vow taken with devotee's name, gotra, and intention.",
+      hi: "अपनी आवश्यकता, नाम, गोत्र व शुभ समय के अनुसार अनुष्ठान की रूपरेखा तय करें।",
+      en: "Clarify your sankalp, details, and preferred timing for the ritual.",
     },
   },
   {
     step: "2",
-    title: { hi: "मंत्रोच्चार एवं आहुति", en: "Mantras & Offerings" },
+    title: { hi: "विधि एवं सामग्री तैयारी", en: "Procedure & Preparation" },
     desc: {
-      hi: "वैदिक मंत्रों के साथ अग्नि में पवित्र आहुतियां दी जाती हैं।",
-      en: "Sacred offerings made into the fire with Vedic chants.",
+      hi: "शास्त्रोक्त हवन, पूजन एवं निर्धारित जड़ी-बूटी सामग्री की व्यवस्था की जाती है।",
+      en: "Arrangements are made as per traditional puja, havan, and herb guidelines.",
     },
   },
   {
     step: "3",
-    title: { hi: "पूर्णाहुति", en: "Purnahuti" },
+    title: { hi: "वैदिक पूजन व आहुति", en: "Vedic Puja & Offerings" },
     desc: {
-      hi: "संपूर्ण विधि-विधान के साथ पूर्णाहुति दी जाती है।",
-      en: "Culmination of the Havan with sacred Purnahuti.",
-    },
-  },
-  {
-    step: "4",
-    title: { hi: "प्रसाद वितरण", en: "Prasad" },
-    desc: {
-      hi: "माँ बगलामुखी का आशीर्वाद एवं प्रसाद ग्रहण किया जाता है।",
-      en: "Receiving Maa Baglamukhi's blessings and prasad.",
+      hi: "मंत्रोच्चार के साथ विधिवत पूजन, हवन आहुति एवं पूर्णाहुति संपन्न होती है।",
+      en: "Worship, havan offerings, and purnahuti are performed with Vedic chanting.",
     },
   },
 ];
@@ -48,33 +34,23 @@ export function HavanProcessSteps() {
   const { t } = useLanguage();
 
   return (
-    <div className="mt-14">
-      <SectionHeading
-        title={{ hi: "हवन की प्रक्रिया", en: "Havan Process" }}
-        subtitle={{
-          hi: "शास्त्रानुसार 4 सरल चरणों में संपन्न होने वाला वैदिक अनुष्ठान",
-          en: "Sacred Vedic ritual completed in 4 traditional steps",
-        }}
-      />
-
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {STEPS.map((item) => (
-          <div
-            key={item.step}
-            className="rounded-2xl border border-temple-border bg-temple-surface p-5 text-center shadow-2xs"
-          >
-            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-temple-saffron text-base font-bold text-white">
-              {item.step}
-            </div>
-            <h3 className="mt-3 font-hindi text-lg font-bold text-temple-maroon">
-              {t(item.title)}
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-temple-text/80 sm:text-sm">
-              {t(item.desc)}
-            </p>
-          </div>
-        ))}
-      </div>
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+      {STEPS.map((item) => (
+        <div
+          key={item.step}
+          className="rounded-3xl border-2 border-temple-gold bg-temple-card p-6 shadow-xs"
+        >
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-temple-maroon font-bold text-white">
+            {item.step}
+          </span>
+          <h3 className="mt-3 font-hindi text-lg font-bold text-temple-maroon">
+            {t(item.title)}
+          </h3>
+          <p className="mt-1.5 font-hindi text-xs leading-relaxed text-temple-text/85 sm:text-sm">
+            {t(item.desc)}
+          </p>
+        </div>
+      ))}
     </div>
   );
 }

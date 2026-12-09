@@ -1,4 +1,4 @@
-﻿import { LocalizedString } from "@/context/LanguageContext";
+﻿﻿import { LocalizedString } from "@/context/LanguageContext";
 
 export interface HavanPackage {
   id: string;

@@ -1,4 +1,4 @@
-import { Locale } from "@/context/LanguageContext";
+﻿import { Locale } from "@/context/LanguageContext";
 import { PANDIT_INFO } from "@/data/templeData";
 
 export function getWhatsAppBookingUrl(locale: Locale): string {

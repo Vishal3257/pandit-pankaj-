@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { LocalizedString, useLanguage } from "@/context/LanguageContext";
 import { SectionHeading } from "@/components/shared/SectionHeading";

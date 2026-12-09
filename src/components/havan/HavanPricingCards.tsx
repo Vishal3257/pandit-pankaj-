@@ -1,4 +1,3 @@
-// --- START OF HAVAN PRICING CARDS ---
 "use client";
 
 import React from "react";
@@ -18,9 +17,36 @@ interface HavanPackageItem {
   duration: LocalizedString;
   highlights: LocalizedString[];
   bookButtonText: LocalizedString;
+  fullWidth?: boolean;
 }
 
 const HAVAN_PACKAGES: HavanPackageItem[] = [
+  {
+    id: "samanya-havan",
+    tag: { hi: "शांति एवं शुभ आरंभ", en: "Peace & Auspicious Start" },
+    title: { hi: "सामान्य हवन", en: "Samanya Havan" },
+    subtitle: {
+      hi: "सुख-शांति, सकारात्मक ऊर्जा एवं माँ की कृपा हेतु",
+      en: "For peace, positive energy, and divine blessings",
+    },
+    dakshinaLabel: { hi: "कुल हवन दक्षिणा", en: "Total Havan Dakshina" },
+    dakshinaValue: { hi: "₹2,500", en: "₹2,500" },
+    duration: { hi: "लगभग 1 घंटा", en: "Approx. 1 Hour" },
+    highlights: [
+      {
+        hi: "कुल हवन दक्षिणा ₹2,500 (संकल्प एवं सामान्य हवन सहित)",
+        en: "Total Havan Dakshina ₹2,500 (including Sankalp & Samanya Havan)",
+      },
+      {
+        hi: "वैदिक मंत्रोच्चार के साथ विधिवत पूजन व आहुति",
+        en: "Traditional worship and offerings with Vedic chanting",
+      },
+    ],
+    bookButtonText: {
+      hi: "सामान्य हवन — अभी बुक करें",
+      en: "Samanya Havan — Book Now",
+    },
+  },
   {
     id: "vishesh-havan",
     tag: { hi: "कष्ट व बाधा निवारण", en: "Obstacle & Relief" },
@@ -139,6 +165,7 @@ const HAVAN_PACKAGES: HavanPackageItem[] = [
       hi: "ललिता त्रिपुरसुंदरी महाविशेष हवन — परामर्श लें",
       en: "Lalita Tripurasundari Havan — Enquire Now",
     },
+    fullWidth: true,
   },
 ];
 
@@ -151,7 +178,9 @@ export function HavanPricingCards() {
       {HAVAN_PACKAGES.map((pkg) => (
         <div
           key={pkg.id}
-          className="flex flex-col justify-between rounded-3xl border-2 border-temple-gold bg-temple-card p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6"
+          className={`flex flex-col justify-between rounded-3xl border-2 border-temple-gold bg-temple-card p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6 ${
+            pkg.fullWidth ? "md:col-span-2" : ""
+          }`}
         >
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -251,4 +280,3 @@ export function HavanPricingCards() {
     </div>
   );
 }
-// --- END OF HAVAN PRICING CARDS ---

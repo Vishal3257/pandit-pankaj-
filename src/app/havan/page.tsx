@@ -1,5 +1,1 @@
-﻿import { redirect } from "next/navigation";
-
-export default function HavanRedirectPage() {
-  redirect("/services");
-}
+﻿import ServicesPage from "../services/page";`r`n`r`nexport default function HavanPage() {`r`n  return <ServicesPage />;`r`n}

@@ -1,5 +1,1 @@
-﻿import { redirect } from "next/navigation";
-
-export default function PujaHavanRedirectPage() {
-  redirect("/services");
-}
+﻿import ServicesPage from "../services/page";`r`n`r`nexport default function PujaHavanPage() {`r`n  return <ServicesPage />;`r`n}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -14,7 +14,7 @@ function SafeMediaImage({
   src,
   alt,
   className = "",
-  fallbackLabel = "ॐ",
+  fallbackLabel = "à¥",
 }: {
   src: string;
   alt: string;
@@ -50,33 +50,33 @@ function SafeMediaImage({
 
 const QUICK_STRIP: { icon: string; label: LocalizedString; href: string }[] = [
   {
-    icon: "🙏",
-    label: { hi: "पूजा सेवाएं", en: "Puja" },
+    icon: "ðŸ™",
+    label: { hi: "à¤ªà¥‚à¤œà¤¾ à¤¸à¥‡à¤µà¤¾à¤à¤‚", en: "Puja" },
     href: "/services",
   },
   {
-    icon: "🔥",
-    label: { hi: "हवन यज्ञ", en: "Havan" },
-    href: "/havan",
-  },
-  {
-    icon: "🪔",
-    label: { hi: "विशेष अनुष्ठान", en: "Rituals" },
-    href: "/havan",
-  },
-  {
-    icon: "📜",
-    label: { hi: "जन्मकुंडली", en: "Kundli" },
+    icon: "ðŸ”¥",
+    label: { hi: "à¤¹à¤µà¤¨ à¤¯à¤œà¥à¤ž", en: "Havan" },
     href: "/services",
   },
   {
-    icon: "🪷",
-    label: { hi: "पूजा सामग्री", en: "Samagri" },
+    icon: "ðŸª”",
+    label: { hi: "à¤µà¤¿à¤¶à¥‡à¤· à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨", en: "Rituals" },
     href: "/services",
   },
   {
-    icon: "✨",
-    label: { hi: "आध्यात्मिक मार्गदर्शन", en: "Guidance" },
+    icon: "ðŸ“œ",
+    label: { hi: "à¤œà¤¨à¥à¤®à¤•à¥à¤‚à¤¡à¤²à¥€", en: "Kundli" },
+    href: "/services",
+  },
+  {
+    icon: "ðŸª·",
+    label: { hi: "à¤ªà¥‚à¤œà¤¾ à¤¸à¤¾à¤®à¤—à¥à¤°à¥€", en: "Samagri" },
+    href: "/services",
+  },
+  {
+    icon: "âœ¨",
+    label: { hi: "à¤†à¤§à¥à¤¯à¤¾à¤¤à¥à¤®à¤¿à¤• à¤®à¤¾à¤°à¥à¤—à¤¦à¤°à¥à¤¶à¤¨", en: "Guidance" },
     href: "/about",
   },
 ];
@@ -87,33 +87,33 @@ const FIVE_MAJOR_PUJAS: {
   image: string;
 }[] = [
   {
-    title: { hi: "बगलामुखी पूजा", en: "Baglamukhi Puja" },
-    sub: { hi: "शक्ति और सिद्धि के लिए", en: "Strength & victory" },
+    title: { hi: "à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤ªà¥‚à¤œà¤¾", en: "Baglamukhi Puja" },
+    sub: { hi: "à¤¶à¤•à¥à¤¤à¤¿ à¤”à¤° à¤¸à¤¿à¤¦à¥à¤§à¤¿ à¤•à¥‡ à¤²à¤¿à¤", en: "Strength & victory" },
     image: "/media/services/mata-baglamukhi.jpg",
   },
   {
-    title: { hi: "हवन एवं यज्ञ", en: "Havan & Yagya" },
-    sub: { hi: "स्वास्थ्य और समृद्धि के लिए", en: "Peace & energy" },
+    title: { hi: "à¤¹à¤µà¤¨ à¤à¤µà¤‚ à¤¯à¤œà¥à¤ž", en: "Havan & Yagya" },
+    sub: { hi: "à¤¸à¥à¤µà¤¾à¤¸à¥à¤¥à¥à¤¯ à¤”à¤° à¤¸à¤®à¥ƒà¤¦à¥à¤§à¤¿ à¤•à¥‡ à¤²à¤¿à¤", en: "Peace & energy" },
     image: "/media/havan/havan-1.jpg",
   },
   {
-    title: { hi: "विशेष अनुष्ठान", en: "Special Rituals" },
-    sub: { hi: "विवाह, ग्रहशांति के लिए", en: "Sacred Sankalp" },
+    title: { hi: "à¤µà¤¿à¤¶à¥‡à¤· à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨", en: "Special Rituals" },
+    sub: { hi: "à¤µà¤¿à¤µà¤¾à¤¹, à¤—à¥à¤°à¤¹à¤¶à¤¾à¤‚à¤¤à¤¿ à¤•à¥‡ à¤²à¤¿à¤", en: "Sacred Sankalp" },
     image: "/media/services/vishesh-anushthan.jpg",
   },
   {
-    title: { hi: "पूजा सामग्री", en: "Puja Samagri" },
-    sub: { hi: "शुद्ध और पवित्र सामग्री", en: "Pure sacred items" },
+    title: { hi: "à¤ªà¥‚à¤œà¤¾ à¤¸à¤¾à¤®à¤—à¥à¤°à¥€", en: "Puja Samagri" },
+    sub: { hi: "à¤¶à¥à¤¦à¥à¤§ à¤”à¤° à¤ªà¤µà¤¿à¤¤à¥à¤° à¤¸à¤¾à¤®à¤—à¥à¤°à¥€", en: "Pure sacred items" },
     image: "/media/services/puja-samagri.jpg",
   },
   {
-    title: { hi: "जन्मकुंडली विश्लेषण", en: "Kundli Analysis" },
-    sub: { hi: "भविष्य मार्गदर्शन के लिए", en: "Life guidance" },
+    title: { hi: "à¤œà¤¨à¥à¤®à¤•à¥à¤‚à¤¡à¤²à¥€ à¤µà¤¿à¤¶à¥à¤²à¥‡à¤·à¤£", en: "Kundli Analysis" },
+    sub: { hi: "à¤­à¤µà¤¿à¤·à¥à¤¯ à¤®à¤¾à¤°à¥à¤—à¤¦à¤°à¥à¤¶à¤¨ à¤•à¥‡ à¤²à¤¿à¤", en: "Life guidance" },
     image: "/media/services/kundli-vishleshan.jpg",
   },
   {
-  title: { hi: "माँ बगलामुखी अष्टक हवन", en: "Baglamukhi Ashtak Havan" },
-  sub: { hi: "सिद्धि और सुरक्षा के लिए", en: "Protection & blessings" },
+  title: { hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤…à¤·à¥à¤Ÿà¤• à¤¹à¤µà¤¨", en: "Baglamukhi Ashtak Havan" },
+  sub: { hi: "à¤¸à¤¿à¤¦à¥à¤§à¤¿ à¤”à¤° à¤¸à¥à¤°à¤•à¥à¤·à¤¾ à¤•à¥‡ à¤²à¤¿à¤", en: "Protection & blessings" },
   image: "/media/services/ashtak-havan.jpg",
 },
 ];
@@ -132,7 +132,7 @@ export default function HomePage() {
                 <SafeMediaImage
                   src={PANDIT_INFO.media.mandirBanner}
                   alt={t(PANDIT_INFO.templeName)}
-                  fallbackLabel="ॐ माँ बगलामुखी मंदिर"
+                  fallbackLabel="à¥ à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤®à¤‚à¤¦à¤¿à¤°"
                   className="aspect-[16/9] w-full object-cover sm:aspect-[16/10]"
                 />
               </div>
@@ -140,9 +140,9 @@ export default function HomePage() {
 
             <div className="order-2 text-center lg:order-1 lg:col-span-6 lg:text-left">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-temple-gold bg-white/95 px-3 py-0.5 text-[11px] font-bold text-temple-saffron-dark shadow-2xs sm:px-4 sm:py-1 sm:text-sm">
-                <span>🪷</span>
+                <span>ðŸª·</span>
                 <span className="font-hindi">{t(UI_LABELS.jaiMataDi)}</span>
-                <span>🪷</span>
+                <span>ðŸª·</span>
               </div>
 
               <h1 className="mt-2 font-hindi text-2xl font-bold leading-normal text-temple-maroon sm:text-4xl xl:text-[44px]">
@@ -150,30 +150,30 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-1 font-hindi text-sm font-bold leading-normal text-temple-saffron-dark sm:text-xl">
-                “{t(PANDIT_INFO.tagline)}”
+                â€œ{t(PANDIT_INFO.tagline)}â€
               </p>
 
               <p className="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-temple-text sm:text-sm md:text-base lg:mx-0">
                 {t({
-                  hi: "माँ बगलामुखी की कृपा से जीवन में सुख, शांति और सफलता प्राप्त करें — पंडित पंकज शर्मा जी (7+ वर्ष अनुभव, उज्जैन कर्मकांड)।",
+                  hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤•à¥€ à¤•à¥ƒà¤ªà¤¾ à¤¸à¥‡ à¤œà¥€à¤µà¤¨ à¤®à¥‡à¤‚ à¤¸à¥à¤–, à¤¶à¤¾à¤‚à¤¤à¤¿ à¤”à¤° à¤¸à¤«à¤²à¤¤à¤¾ à¤ªà¥à¤°à¤¾à¤ªà¥à¤¤ à¤•à¤°à¥‡à¤‚ â€” à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€ (7+ à¤µà¤°à¥à¤· à¤…à¤¨à¥à¤­à¤µ, à¤‰à¤œà¥à¤œà¥ˆà¤¨ à¤•à¤°à¥à¤®à¤•à¤¾à¤‚à¤¡)à¥¤",
                   en: "Receive peace, harmony, and blessings with Pandit Pankaj Sharma Ji (7+ yrs experience, Ujjain Karmakand) at Nalkheda.",
                 })}
               </p>
 
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3 lg:justify-start">
                 <Link
-                  href="/havan"
+                  href="/services"
                   className="inline-flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-temple-saffron to-temple-gold px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-95 sm:px-6 sm:py-3 sm:text-sm"
                 >
-                  <span>🪔</span>
-                  <span>{t({ hi: "पूजा बुक करें →", en: "Book Puja →" })}</span>
+                  <span>ðŸª”</span>
+                  <span>{t({ hi: "à¤ªà¥‚à¤œà¤¾ à¤¬à¥à¤• à¤•à¤°à¥‡à¤‚ â†’", en: "Book Puja â†’" })}</span>
                 </Link>
                 <Link
                   href="/about"
                   className="inline-flex items-center justify-center gap-1 rounded-full border border-temple-saffron bg-white px-5 py-2.5 text-xs font-bold text-temple-maroon shadow-2xs transition hover:bg-temple-card sm:px-6 sm:py-3 sm:text-sm"
                 >
                   <span>
-                    {t({ hi: "हमारे बारे में जानें →", en: "About Pandit Ji →" })}
+                    {t({ hi: "à¤¹à¤®à¤¾à¤°à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤œà¤¾à¤¨à¥‡à¤‚ â†’", en: "About Pandit Ji â†’" })}
                   </span>
                 </Link>
               </div>
@@ -207,7 +207,7 @@ export default function HomePage() {
                 <SafeMediaImage
                   src={PANDIT_INFO.media.panditPortrait}
                   alt={t(PANDIT_INFO.name)}
-                  fallbackLabel="पंडित जी"
+                  fallbackLabel="à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€"
                   className="h-full min-h-[190px] w-full object-cover object-top"
                 />
               </div>
@@ -215,11 +215,11 @@ export default function HomePage() {
 
             <div className="col-span-7 flex flex-col justify-center rounded-2xl border border-temple-border bg-temple-surface p-3.5 text-center shadow-2xs sm:col-span-8 sm:p-6">
               <h2 className="font-hindi text-base font-bold leading-normal text-temple-maroon sm:text-2xl">
-                🪷 {t({ hi: "पंडित पंकज शर्मा जी के बारे में", en: "About Pandit Ji" })} 🪷
+                ðŸª· {t({ hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€ à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚", en: "About Pandit Ji" })} ðŸª·
               </h2>
 
               <p className="mt-1 text-[11px] font-bold text-temple-saffron-dark sm:text-sm">
-                {t({ hi: "पिता:", en: "Father:" })} {t(PANDIT_INFO.fatherName)} •{" "}
+                {t({ hi: "à¤ªà¤¿à¤¤à¤¾:", en: "Father:" })} {t(PANDIT_INFO.fatherName)} â€¢{" "}
                 {t(PANDIT_INFO.experience)}
               </p>
               <p className="mt-0.5 text-[10px] font-semibold text-temple-text/80 sm:text-xs">
@@ -228,7 +228,7 @@ export default function HomePage() {
 
               <p className="mt-2 line-clamp-4 text-[11px] leading-relaxed text-temple-text/90 sm:line-clamp-none sm:text-sm">
                 {t({
-                  hi: "आध्यात्मिक ज्ञान, वैदिक परंपरा और वर्षों के अनुभव के साथ, पंडित पंकज शर्मा जी माँ बगलामुखी की उपासना और वैदिक कर्मकांड के माध्यम से भक्तों के जीवन में सकारात्मक ऊर्जा का संचार करते हैं।",
+                  hi: "à¤†à¤§à¥à¤¯à¤¾à¤¤à¥à¤®à¤¿à¤• à¤œà¥à¤žà¤¾à¤¨, à¤µà¥ˆà¤¦à¤¿à¤• à¤ªà¤°à¤‚à¤ªà¤°à¤¾ à¤”à¤° à¤µà¤°à¥à¤·à¥‹à¤‚ à¤•à¥‡ à¤…à¤¨à¥à¤­à¤µ à¤•à¥‡ à¤¸à¤¾à¤¥, à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€ à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤•à¥€ à¤‰à¤ªà¤¾à¤¸à¤¨à¤¾ à¤”à¤° à¤µà¥ˆà¤¦à¤¿à¤• à¤•à¤°à¥à¤®à¤•à¤¾à¤‚à¤¡ à¤•à¥‡ à¤®à¤¾à¤§à¥à¤¯à¤® à¤¸à¥‡ à¤­à¤•à¥à¤¤à¥‹à¤‚ à¤•à¥‡ à¤œà¥€à¤µà¤¨ à¤®à¥‡à¤‚ à¤¸à¤•à¤¾à¤°à¤¾à¤¤à¥à¤®à¤• à¤Šà¤°à¥à¤œà¤¾ à¤•à¤¾ à¤¸à¤‚à¤šà¤¾à¤° à¤•à¤°à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤",
                   en: "With Vedic knowledge, sacred tradition, and 7+ years of experience, Pandit Pankaj Sharma Ji guides devotees at Nalkheda.",
                 })}
               </p>
@@ -238,7 +238,7 @@ export default function HomePage() {
                   href="/about"
                   className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-temple-saffron to-temple-gold px-4 py-1.5 text-[11px] font-bold text-white shadow-2xs transition hover:brightness-95 sm:px-5 sm:py-2 sm:text-sm"
                 >
-                  <span>{t({ hi: "और पढ़ें →", en: "Read More →" })}</span>
+                  <span>{t({ hi: "à¤”à¤° à¤ªà¤¢à¤¼à¥‡à¤‚ â†’", en: "Read More â†’" })}</span>
                 </Link>
               </div>
             </div>
@@ -246,7 +246,7 @@ export default function HomePage() {
 
           <div className="rounded-2xl border border-temple-border bg-temple-card p-4 shadow-2xs sm:p-5 lg:col-span-4">
             <h3 className="text-center font-hindi text-base font-bold leading-normal text-temple-maroon sm:text-lg">
-              {t({ hi: "हमारे 8 संकल्प", en: "Our 8 Resolves" })}
+              {t({ hi: "à¤¹à¤®à¤¾à¤°à¥‡ 8 à¤¸à¤‚à¤•à¤²à¥à¤ª", en: "Our 8 Resolves" })}
             </h3>
             <ul className="mt-2.5 space-y-1 text-[11px] sm:text-[13px]">
               {EIGHT_SANKALP.map((sankalp, idx) => (
@@ -254,7 +254,7 @@ export default function HomePage() {
                   key={idx}
                   className="flex items-start gap-2 rounded-lg bg-temple-bg/90 px-2.5 py-1 font-medium text-temple-maroon"
                 >
-                  <span className="mt-0.5 text-temple-saffron">✔</span>
+                  <span className="mt-0.5 text-temple-saffron">âœ”</span>
                   <span>{t(sankalp)}</span>
                 </li>
               ))}
@@ -266,11 +266,11 @@ export default function HomePage() {
         <section className="mt-10 sm:mt-12">
           <div className="flex items-center justify-center gap-2 text-center sm:gap-3">
             <span className="hidden h-0.5 w-10 bg-temple-gold sm:inline-block" />
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <h2 className="font-hindi text-lg font-bold leading-normal text-temple-maroon sm:text-3xl">
-              {t({ hi: "हमारी प्रमुख पूजा सेवाएं", en: "Major Puja Services" })}
+              {t({ hi: "à¤¹à¤®à¤¾à¤°à¥€ à¤ªà¥à¤°à¤®à¥à¤– à¤ªà¥‚à¤œà¤¾ à¤¸à¥‡à¤µà¤¾à¤à¤‚", en: "Major Puja Services" })}
             </h2>
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <span className="hidden h-0.5 w-10 bg-temple-gold sm:inline-block" />
           </div>
 
@@ -284,7 +284,7 @@ export default function HomePage() {
                 <SafeMediaImage
                   src={item.image}
                   alt={t(item.title)}
-                  fallbackLabel="ॐ"
+                  fallbackLabel="à¥"
                   className="aspect-[4/3] w-full object-cover"
                 />
                 <div className="p-2.5 sm:p-3">
@@ -295,7 +295,7 @@ export default function HomePage() {
                     {t(item.sub)}
                   </p>
                   <span className="mt-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-temple-saffron/15 text-xs font-bold text-temple-saffron-dark group-hover:bg-temple-saffron group-hover:text-white">
-                    →
+                    â†’
                   </span>
                 </div>
               </Link>
@@ -307,11 +307,11 @@ export default function HomePage() {
         <section className="mt-12 sm:mt-14">
           <div className="flex items-center justify-center gap-2 text-center sm:gap-3">
             <span className="hidden h-0.5 w-10 bg-temple-gold sm:inline-block" />
-            <span className="text-temple-saffron">🔥</span>
+            <span className="text-temple-saffron">ðŸ”¥</span>
             <h2 className="font-hindi text-lg font-bold leading-normal text-temple-maroon sm:text-3xl">
-              {t({ hi: "हवन सेवाएं एवं पैकेज", en: "Havan Packages" })}
+              {t({ hi: "à¤¹à¤µà¤¨ à¤¸à¥‡à¤µà¤¾à¤à¤‚ à¤à¤µà¤‚ à¤ªà¥ˆà¤•à¥‡à¤œ", en: "Havan Packages" })}
             </h2>
-            <span className="text-temple-saffron">🔥</span>
+            <span className="text-temple-saffron">ðŸ”¥</span>
             <span className="hidden h-0.5 w-10 bg-temple-gold sm:inline-block" />
           </div>
 
@@ -324,26 +324,26 @@ export default function HomePage() {
         <section className="mt-12 grid gap-5 lg:mt-14 lg:grid-cols-12 lg:gap-6">
           <div className="rounded-2xl border border-temple-border bg-temple-surface p-4 shadow-2xs sm:p-5 lg:col-span-7">
             <h3 className="text-center font-hindi text-lg font-bold leading-normal text-temple-maroon sm:text-xl">
-              🪷 {t({ hi: "हमारी Gallery", en: "Our Gallery" })} 🪷
+              ðŸª· {t({ hi: "à¤¹à¤®à¤¾à¤°à¥€ Gallery", en: "Our Gallery" })} ðŸª·
             </h3>
 
             <div className="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3">
               <SafeMediaImage
                 src="/media/mandir/mandir-1.jpg"
-                alt={t({ hi: "मंदिर दर्शन", en: "Temple Darshan" })}
-                fallbackLabel="मंदिर"
+                alt={t({ hi: "à¤®à¤‚à¤¦à¤¿à¤° à¤¦à¤°à¥à¤¶à¤¨", en: "Temple Darshan" })}
+                fallbackLabel="à¤®à¤‚à¤¦à¤¿à¤°"
                 className="aspect-[4/3] w-full rounded-xl border border-temple-border object-cover"
               />
               <SafeMediaImage
                 src="/media/havan/havan-1.jpg"
-                alt={t({ hi: "हवन कुंड", en: "Havan Kund" })}
-                fallbackLabel="हवन"
+                alt={t({ hi: "à¤¹à¤µà¤¨ à¤•à¥à¤‚à¤¡", en: "Havan Kund" })}
+                fallbackLabel="à¤¹à¤µà¤¨"
                 className="aspect-[4/3] w-full rounded-xl border border-temple-border object-cover"
               />
               <SafeMediaImage
                 src="/media/pandit/pandit-2.jpg"
-                alt={t({ hi: "पूजा अनुष्ठान", en: "Puja Ritual" })}
-                fallbackLabel="पूजा"
+                alt={t({ hi: "à¤ªà¥‚à¤œà¤¾ à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨", en: "Puja Ritual" })}
+                fallbackLabel="à¤ªà¥‚à¤œà¤¾"
                 className="aspect-[4/3] w-full rounded-xl border border-temple-border object-cover"
               />
             </div>
@@ -355,8 +355,8 @@ export default function HomePage() {
               >
                 <span>
                   {t({
-                    hi: "सभी फोटो व वीडियो देखें →",
-                    en: "View All Photos & Videos →",
+                    hi: "à¤¸à¤­à¥€ à¤«à¥‹à¤Ÿà¥‹ à¤µ à¤µà¥€à¤¡à¤¿à¤¯à¥‹ à¤¦à¥‡à¤–à¥‡à¤‚ â†’",
+                    en: "View All Photos & Videos â†’",
                   })}
                 </span>
               </Link>
@@ -366,19 +366,19 @@ export default function HomePage() {
           <div className="flex flex-col justify-between rounded-2xl border border-temple-border bg-temple-card p-4 text-center shadow-2xs sm:p-5 lg:col-span-5">
             <div>
               <h3 className="font-hindi text-lg font-bold leading-normal text-temple-maroon sm:text-xl">
-                🪷 {t({ hi: "भक्तों के अनुभव", en: "Devotee Reviews" })} 🪷
+                ðŸª· {t({ hi: "à¤­à¤•à¥à¤¤à¥‹à¤‚ à¤•à¥‡ à¤…à¤¨à¥à¤­à¤µ", en: "Devotee Reviews" })} ðŸª·
               </h3>
-              <p className="mt-1.5 text-sm text-temple-gold">★★★★★</p>
+              <p className="mt-1.5 text-sm text-temple-gold">â˜…â˜…â˜…â˜…â˜…</p>
               <p className="mt-1.5 text-xs leading-relaxed text-temple-text/90 sm:text-sm">
                 {t({
-                  hi: "“माँ बगलामुखी मंदिर नलखेड़ा में पंडित जी द्वारा पूजा और हवन कराने के बाद जीवन में सकारात्मक ऊर्जा और शांति का अनुभव हुआ।”",
-                  en: "“After performing Puja and Havan with Pandit Ji at Maa Baglamukhi Temple Nalkheda, we experienced peace and positive energy.”",
+                  hi: "â€œà¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤®à¤‚à¤¦à¤¿à¤° à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤®à¥‡à¤‚ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€ à¤¦à¥à¤µà¤¾à¤°à¤¾ à¤ªà¥‚à¤œà¤¾ à¤”à¤° à¤¹à¤µà¤¨ à¤•à¤°à¤¾à¤¨à¥‡ à¤•à¥‡ à¤¬à¤¾à¤¦ à¤œà¥€à¤µà¤¨ à¤®à¥‡à¤‚ à¤¸à¤•à¤¾à¤°à¤¾à¤¤à¥à¤®à¤• à¤Šà¤°à¥à¤œà¤¾ à¤”à¤° à¤¶à¤¾à¤‚à¤¤à¤¿ à¤•à¤¾ à¤…à¤¨à¥à¤­à¤µ à¤¹à¥à¤†à¥¤â€",
+                  en: "â€œAfter performing Puja and Havan with Pandit Ji at Maa Baglamukhi Temple Nalkheda, we experienced peace and positive energy.â€",
                 })}
               </p>
               <p className="mt-2 text-xs font-bold text-temple-maroon">
-                —{" "}
+                â€”{" "}
                 {t({
-                  hi: "भक्त परिवार, नलखेड़ा / कोटा",
+                  hi: "à¤­à¤•à¥à¤¤ à¤ªà¤°à¤¿à¤µà¤¾à¤°, à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ / à¤•à¥‹à¤Ÿà¤¾",
                   en: "Devotee Family, Nalkheda / Kota",
                 })}
               </p>
@@ -389,7 +389,7 @@ export default function HomePage() {
                 href="/testimonials"
                 className="text-xs font-bold text-temple-saffron-dark underline hover:text-temple-maroon"
               >
-                {t({ hi: "सभी अनुभव पढ़ें →", en: "Read All Reviews →" })}
+                {t({ hi: "à¤¸à¤­à¥€ à¤…à¤¨à¥à¤­à¤µ à¤ªà¤¢à¤¼à¥‡à¤‚ â†’", en: "Read All Reviews â†’" })}
               </Link>
             </div>
           </div>

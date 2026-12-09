@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -11,7 +11,7 @@ function SafeMandirMedia({
   src,
   alt,
   className = "",
-  fallbackLabel = "ॐ माँ बगलामुखी",
+  fallbackLabel = "à¥ à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€",
 }: {
   src: string;
   alt: string;
@@ -45,44 +45,44 @@ const MANDIR_KHOOBIYA: {
   title: LocalizedString;
 }[] = [
   {
-    icon: "🪷",
+    icon: "ðŸª·",
     title: {
-      hi: "सिद्ध शक्तिपीठ की दिव्यता",
+      hi: "à¤¸à¤¿à¤¦à¥à¤§ à¤¶à¤•à¥à¤¤à¤¿à¤ªà¥€à¤  à¤•à¥€ à¤¦à¤¿à¤µà¥à¤¯à¤¤à¤¾",
       en: "Divinity of Sacred Siddhapeeth",
     },
   },
   {
-    icon: "🔥",
+    icon: "ðŸ”¥",
     title: {
-      hi: "हवन एवं महायज्ञ परंपरा",
+      hi: "à¤¹à¤µà¤¨ à¤à¤µà¤‚ à¤®à¤¹à¤¾à¤¯à¤œà¥à¤ž à¤ªà¤°à¤‚à¤ªà¤°à¤¾",
       en: "Ancient Havan & Yagya Tradition",
     },
   },
   {
-    icon: "📜",
+    icon: "ðŸ“œ",
     title: {
-      hi: "वैदिक कर्मकांड साधना",
+      hi: "à¤µà¥ˆà¤¦à¤¿à¤• à¤•à¤°à¥à¤®à¤•à¤¾à¤‚à¤¡ à¤¸à¤¾à¤§à¤¨à¤¾",
       en: "Authentic Vedic Karmakand",
     },
   },
   {
-    icon: "✨",
+    icon: "âœ¨",
     title: {
-      hi: "सकारात्मक एवं शांत वातावरण",
+      hi: "à¤¸à¤•à¤¾à¤°à¤¾à¤¤à¥à¤®à¤• à¤à¤µà¤‚ à¤¶à¤¾à¤‚à¤¤ à¤µà¤¾à¤¤à¤¾à¤µà¤°à¤£",
       en: "Peaceful & Uplifting Atmosphere",
     },
   },
   {
-    icon: "🙏",
+    icon: "ðŸ™",
     title: {
-      hi: "भक्तों की अटूट आस्था",
+      hi: "à¤­à¤•à¥à¤¤à¥‹à¤‚ à¤•à¥€ à¤…à¤Ÿà¥‚à¤Ÿ à¤†à¤¸à¥à¤¥à¤¾",
       en: "Unshakable Devotee Faith",
     },
   },
   {
-    icon: "🪔",
+    icon: "ðŸª”",
     title: {
-      hi: "शुभ मुहूर्त में विशेष अनुष्ठान",
+      hi: "à¤¶à¥à¤­ à¤®à¥à¤¹à¥‚à¤°à¥à¤¤ à¤®à¥‡à¤‚ à¤µà¤¿à¤¶à¥‡à¤· à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨",
       en: "Special Rituals on Muhurat",
     },
   },
@@ -94,35 +94,35 @@ const TRAVEL_ROUTES: {
   desc: LocalizedString;
 }[] = [
   {
-    icon: "🛣️",
+    icon: "ðŸ›£ï¸",
     title: {
-      hi: "उज्जैन व आगर मालवा से मार्ग",
+      hi: "à¤‰à¤œà¥à¤œà¥ˆà¤¨ à¤µ à¤†à¤—à¤° à¤®à¤¾à¤²à¤µà¤¾ à¤¸à¥‡ à¤®à¤¾à¤°à¥à¤—",
       en: "Route from Ujjain & Agar Malwa",
     },
     desc: {
-      hi: "उज्जैन से आगर मालवा होते हुए नलखेड़ा के लिए नियमित बस व टैक्सी सुविधा उपलब्ध है।",
+      hi: "à¤‰à¤œà¥à¤œà¥ˆà¤¨ à¤¸à¥‡ à¤†à¤—à¤° à¤®à¤¾à¤²à¤µà¤¾ à¤¹à¥‹à¤¤à¥‡ à¤¹à¥à¤ à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤•à¥‡ à¤²à¤¿à¤ à¤¨à¤¿à¤¯à¤®à¤¿à¤¤ à¤¬à¤¸ à¤µ à¤Ÿà¥ˆà¤•à¥à¤¸à¥€ à¤¸à¥à¤µà¤¿à¤§à¤¾ à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¹à¥ˆà¥¤",
       en: "Regular buses and cabs connect Nalkheda via Ujjain and Agar Malwa.",
     },
   },
   {
-    icon: "🧭",
+    icon: "ðŸ§­",
     title: {
-      hi: "कोटा, झालावाड़ व सुसनेर से मार्ग",
+      hi: "à¤•à¥‹à¤Ÿà¤¾, à¤à¤¾à¤²à¤¾à¤µà¤¾à¤¡à¤¼ à¤µ à¤¸à¥à¤¸à¤¨à¥‡à¤° à¤¸à¥‡ à¤®à¤¾à¤°à¥à¤—",
       en: "Route from Kota, Jhalawar & Susner",
     },
     desc: {
-      hi: "सुसनेर व आगर रोड के माध्यम से सड़क मार्ग से सरलता से नलखेड़ा माँ बगलामुखी मंदिर पहुंचा जा सकता है।",
+      hi: "à¤¸à¥à¤¸à¤¨à¥‡à¤° à¤µ à¤†à¤—à¤° à¤°à¥‹à¤¡ à¤•à¥‡ à¤®à¤¾à¤§à¥à¤¯à¤® à¤¸à¥‡ à¤¸à¤¡à¤¼à¤• à¤®à¤¾à¤°à¥à¤— à¤¸à¥‡ à¤¸à¤°à¤²à¤¤à¤¾ à¤¸à¥‡ à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤®à¤‚à¤¦à¤¿à¤° à¤ªà¤¹à¥à¤‚à¤šà¤¾ à¤œà¤¾ à¤¸à¤•à¤¤à¤¾ à¤¹à¥ˆà¥¤",
       en: "Easily accessible by road via Susner and regional highway routes.",
     },
   },
   {
-    icon: "🚆",
+    icon: "ðŸš†",
     title: {
-      hi: "निकटतम रेलवे स्टेशन व मार्ग",
+      hi: "à¤¨à¤¿à¤•à¤Ÿà¤¤à¤® à¤°à¥‡à¤²à¤µà¥‡ à¤¸à¥à¤Ÿà¥‡à¤¶à¤¨ à¤µ à¤®à¤¾à¤°à¥à¤—",
       en: "Nearest Rail & Road Connectivity",
     },
     desc: {
-      hi: "उज्जैन जंक्शन प्रमुख रेल केंद्र है; वहाँ से सड़क मार्ग द्वारा मंदिर तक यात्रा की जा सकती है।",
+      hi: "à¤‰à¤œà¥à¤œà¥ˆà¤¨ à¤œà¤‚à¤•à¥à¤¶à¤¨ à¤ªà¥à¤°à¤®à¥à¤– à¤°à¥‡à¤² à¤•à¥‡à¤‚à¤¦à¥à¤° à¤¹à¥ˆ; à¤µà¤¹à¤¾à¤ à¤¸à¥‡ à¤¸à¤¡à¤¼à¤• à¤®à¤¾à¤°à¥à¤— à¤¦à¥à¤µà¤¾à¤°à¤¾ à¤®à¤‚à¤¦à¤¿à¤° à¤¤à¤• à¤¯à¤¾à¤¤à¥à¤°à¤¾ à¤•à¥€ à¤œà¤¾ à¤¸à¤•à¤¤à¥€ à¤¹à¥ˆà¥¤",
       en: "Ujjain Junction is the major nearby rail hub connected by road to Nalkheda.",
     },
   },
@@ -145,8 +145,8 @@ export default function MandirPage() {
           <div className="text-center lg:col-span-7 lg:text-left">
             <p className="font-hindi text-xs font-bold text-temple-saffron-dark sm:text-sm">
               {t({
-                hi: "— ॥ श्री माँ बगलामुखी धाम ॥ —",
-                en: "— || Shri Maa Baglamukhi Dham || —",
+                hi: "â€” à¥¥ à¤¶à¥à¤°à¥€ à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤§à¤¾à¤® à¥¥ â€”",
+                en: "â€” || Shri Maa Baglamukhi Dham || â€”",
               })}
             </p>
 
@@ -156,8 +156,8 @@ export default function MandirPage() {
 
             <p className="mt-1.5 font-hindi text-xs font-bold leading-relaxed text-temple-text/90 sm:text-base">
               {t({
-                hi: "नलखेड़ा (जिला आगर मालवा, म.प्र.) स्थित प्राचीन सिद्ध शक्तिपीठ — आस्था, तप और दिव्य कृपा का पावन केंद्र।",
-                en: "Ancient Siddha Shaktipeeth in Nalkheda (Dist. Agar Malwa, M.P.) — a sacred center of faith and grace.",
+                hi: "à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ (à¤œà¤¿à¤²à¤¾ à¤†à¤—à¤° à¤®à¤¾à¤²à¤µà¤¾, à¤®.à¤ªà¥à¤°.) à¤¸à¥à¤¥à¤¿à¤¤ à¤ªà¥à¤°à¤¾à¤šà¥€à¤¨ à¤¸à¤¿à¤¦à¥à¤§ à¤¶à¤•à¥à¤¤à¤¿à¤ªà¥€à¤  â€” à¤†à¤¸à¥à¤¥à¤¾, à¤¤à¤ª à¤”à¤° à¤¦à¤¿à¤µà¥à¤¯ à¤•à¥ƒà¤ªà¤¾ à¤•à¤¾ à¤ªà¤¾à¤µà¤¨ à¤•à¥‡à¤‚à¤¦à¥à¤°à¥¤",
+                en: "Ancient Siddha Shaktipeeth in Nalkheda (Dist. Agar Malwa, M.P.) â€” a sacred center of faith and grace.",
               })}
             </p>
 
@@ -165,18 +165,18 @@ export default function MandirPage() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E57C0E] via-temple-saffron to-temple-gold px-4 py-1 text-xs font-bold text-white shadow-2xs sm:text-sm">
                 <span>
                   {t({
-                    hi: "सिद्धपीठ • नलखेड़ा, आगर मालवा",
-                    en: "Siddhapeeth • Nalkheda, Agar Malwa",
+                    hi: "à¤¸à¤¿à¤¦à¥à¤§à¤ªà¥€à¤  â€¢ à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾, à¤†à¤—à¤° à¤®à¤¾à¤²à¤µà¤¾",
+                    en: "Siddhapeeth â€¢ Nalkheda, Agar Malwa",
                   })}
                 </span>
               </span>
               <Link
-                href="/puja-havan"
+                href="/services"
                 className="inline-flex items-center gap-1.5 rounded-full border border-temple-saffron bg-white px-4 py-1 text-xs font-bold text-temple-maroon transition hover:bg-temple-card sm:text-sm"
               >
-                <span>🔥</span>
+                <span>ðŸ”¥</span>
                 <span>
-                  {t({ hi: "पूजा एवं हवन देखें →", en: "Puja & Havan →" })}
+                  {t({ hi: "à¤ªà¥‚à¤œà¤¾ à¤à¤µà¤‚ à¤¹à¤µà¤¨ à¤¦à¥‡à¤–à¥‡à¤‚ â†’", en: "Puja & Havan â†’" })}
                 </span>
               </Link>
             </div>
@@ -191,7 +191,7 @@ export default function MandirPage() {
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#5C1D0C]/75 via-[#5C1D0C]/25 to-transparent px-4 py-2 text-left">
                 <p className="font-hindi text-xs font-bold text-[#FFE59E] sm:text-sm">
-                  📍 {t(PANDIT_INFO.location)}
+                  ðŸ“ {t(PANDIT_INFO.location)}
                 </p>
               </div>
             </div>
@@ -205,10 +205,10 @@ export default function MandirPage() {
           {/* Pauranik Katha */}
           <div className="rounded-2xl border border-temple-border bg-temple-surface p-5 shadow-2xs sm:p-6 lg:col-span-6">
             <div className="flex items-center gap-2">
-              <span className="text-xl text-temple-saffron">📖</span>
+              <span className="text-xl text-temple-saffron">ðŸ“–</span>
               <h2 className="font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-2xl">
                 {t({
-                  hi: "मंदिर की पौराणिक कथा",
+                  hi: "à¤®à¤‚à¤¦à¤¿à¤° à¤•à¥€ à¤ªà¥Œà¤°à¤¾à¤£à¤¿à¤• à¤•à¤¥à¤¾",
                   en: "Sacred Mythological Story",
                 })}
               </h2>
@@ -216,14 +216,14 @@ export default function MandirPage() {
 
             <p className="mt-3 text-xs leading-relaxed text-temple-text/90 sm:text-sm">
               {t({
-                hi: "मान्यता के अनुसार, द्वापर युग में कुरुक्षेत्र के धर्मयुद्ध से पूर्व भगवान श्रीकृष्ण और अर्जुन ने विजय, रणनीतिक बल तथा प्रतिकूल परिस्थितियों के शमन के लिए माँ बगलामुखी की आराधना की थी। माँ की कृपा और स्तंभन शक्ति से धर्म की विजय का मार्ग प्रशस्त हुआ।",
+                hi: "à¤®à¤¾à¤¨à¥à¤¯à¤¤à¤¾ à¤•à¥‡ à¤…à¤¨à¥à¤¸à¤¾à¤°, à¤¦à¥à¤µà¤¾à¤ªà¤° à¤¯à¥à¤— à¤®à¥‡à¤‚ à¤•à¥à¤°à¥à¤•à¥à¤·à¥‡à¤¤à¥à¤° à¤•à¥‡ à¤§à¤°à¥à¤®à¤¯à¥à¤¦à¥à¤§ à¤¸à¥‡ à¤ªà¥‚à¤°à¥à¤µ à¤­à¤—à¤µà¤¾à¤¨ à¤¶à¥à¤°à¥€à¤•à¥ƒà¤·à¥à¤£ à¤”à¤° à¤…à¤°à¥à¤œà¥à¤¨ à¤¨à¥‡ à¤µà¤¿à¤œà¤¯, à¤°à¤£à¤¨à¥€à¤¤à¤¿à¤• à¤¬à¤² à¤¤à¤¥à¤¾ à¤ªà¥à¤°à¤¤à¤¿à¤•à¥‚à¤² à¤ªà¤°à¤¿à¤¸à¥à¤¥à¤¿à¤¤à¤¿à¤¯à¥‹à¤‚ à¤•à¥‡ à¤¶à¤®à¤¨ à¤•à¥‡ à¤²à¤¿à¤ à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤•à¥€ à¤†à¤°à¤¾à¤§à¤¨à¤¾ à¤•à¥€ à¤¥à¥€à¥¤ à¤®à¤¾à¤ à¤•à¥€ à¤•à¥ƒà¤ªà¤¾ à¤”à¤° à¤¸à¥à¤¤à¤‚à¤­à¤¨ à¤¶à¤•à¥à¤¤à¤¿ à¤¸à¥‡ à¤§à¤°à¥à¤® à¤•à¥€ à¤µà¤¿à¤œà¤¯ à¤•à¤¾ à¤®à¤¾à¤°à¥à¤— à¤ªà¥à¤°à¤¶à¤¸à¥à¤¤ à¤¹à¥à¤†à¥¤",
                 en: "According to sacred tradition, prior to the Kurukshetra war in the Dwapar era, Lord Krishna and Arjuna invoked Maa Baglamukhi for strength, clarity, and victory of Dharma.",
               })}
             </p>
 
             <p className="mt-2.5 text-xs leading-relaxed text-temple-text/90 sm:text-sm">
               {t({
-                hi: "नलखेड़ा की यह पावन भूमि प्राचीन काल से तप, हवन और साधना का केंद्र रही है। यहाँ श्रद्धालु सत्य, न्याय, शांति और जीवन की बाधाओं से मुक्ति की प्रार्थना के साथ माँ के दरबार में आते हैं।",
+                hi: "à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤•à¥€ à¤¯à¤¹ à¤ªà¤¾à¤µà¤¨ à¤­à¥‚à¤®à¤¿ à¤ªà¥à¤°à¤¾à¤šà¥€à¤¨ à¤•à¤¾à¤² à¤¸à¥‡ à¤¤à¤ª, à¤¹à¤µà¤¨ à¤”à¤° à¤¸à¤¾à¤§à¤¨à¤¾ à¤•à¤¾ à¤•à¥‡à¤‚à¤¦à¥à¤° à¤°à¤¹à¥€ à¤¹à¥ˆà¥¤ à¤¯à¤¹à¤¾à¤ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥ à¤¸à¤¤à¥à¤¯, à¤¨à¥à¤¯à¤¾à¤¯, à¤¶à¤¾à¤‚à¤¤à¤¿ à¤”à¤° à¤œà¥€à¤µà¤¨ à¤•à¥€ à¤¬à¤¾à¤§à¤¾à¤“à¤‚ à¤¸à¥‡ à¤®à¥à¤•à¥à¤¤à¤¿ à¤•à¥€ à¤ªà¥à¤°à¤¾à¤°à¥à¤¥à¤¨à¤¾ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤®à¤¾à¤ à¤•à¥‡ à¤¦à¤°à¤¬à¤¾à¤° à¤®à¥‡à¤‚ à¤†à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤",
                 en: "This sacred land of Nalkheda has long been a center of penance, Havan, and devotion where devotees seek peace, clarity, and protection.",
               })}
             </p>
@@ -232,10 +232,10 @@ export default function MandirPage() {
           {/* Pauranik Rahasya & Siddhapeeth Tatva */}
           <div className="rounded-2xl border border-temple-border bg-temple-card p-5 shadow-2xs sm:p-6 lg:col-span-6">
             <div className="flex items-center gap-2">
-              <span className="text-xl text-temple-saffron">🔱</span>
+              <span className="text-xl text-temple-saffron">ðŸ”±</span>
               <h2 className="font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-2xl">
                 {t({
-                  hi: "पौराणिक रहस्य एवं सिद्धपीठ महत्व",
+                  hi: "à¤ªà¥Œà¤°à¤¾à¤£à¤¿à¤• à¤°à¤¹à¤¸à¥à¤¯ à¤à¤µà¤‚ à¤¸à¤¿à¤¦à¥à¤§à¤ªà¥€à¤  à¤®à¤¹à¤¤à¥à¤µ",
                   en: "Mystic Lore & Siddhapeeth Essence",
                 })}
               </h2>
@@ -245,14 +245,14 @@ export default function MandirPage() {
               <li className="rounded-xl bg-temple-bg/95 px-3.5 py-2.5 shadow-2xs">
                 <p className="font-hindi font-bold text-temple-maroon">
                   {t({
-                    hi: "पीत (पीला) स्वरूप की विशेषता:",
+                    hi: "à¤ªà¥€à¤¤ (à¤ªà¥€à¤²à¤¾) à¤¸à¥à¤µà¤°à¥‚à¤ª à¤•à¥€ à¤µà¤¿à¤¶à¥‡à¤·à¤¤à¤¾:",
                     en: "Significance of the Golden-Yellow Form:",
                   })}
                 </p>
                 <p className="mt-0.5">
                   {t({
-                    hi: "माँ बगलामुखी को पीतांबरा भी कहा जाता है—पीला रंग ज्ञान, तेज, स्थिरता और आध्यात्मिक ऊर्जा का प्रतीक माना जाता है।",
-                    en: "Maa Baglamukhi is also revered as Pitambara—golden-yellow symbolizes radiance, steadiness, and spiritual focus.",
+                    hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤•à¥‹ à¤ªà¥€à¤¤à¤¾à¤‚à¤¬à¤°à¤¾ à¤­à¥€ à¤•à¤¹à¤¾ à¤œà¤¾à¤¤à¤¾ à¤¹à¥ˆâ€”à¤ªà¥€à¤²à¤¾ à¤°à¤‚à¤— à¤œà¥à¤žà¤¾à¤¨, à¤¤à¥‡à¤œ, à¤¸à¥à¤¥à¤¿à¤°à¤¤à¤¾ à¤”à¤° à¤†à¤§à¥à¤¯à¤¾à¤¤à¥à¤®à¤¿à¤• à¤Šà¤°à¥à¤œà¤¾ à¤•à¤¾ à¤ªà¥à¤°à¤¤à¥€à¤• à¤®à¤¾à¤¨à¤¾ à¤œà¤¾à¤¤à¤¾ à¤¹à¥ˆà¥¤",
+                    en: "Maa Baglamukhi is also revered as Pitambaraâ€”golden-yellow symbolizes radiance, steadiness, and spiritual focus.",
                   })}
                 </p>
               </li>
@@ -260,13 +260,13 @@ export default function MandirPage() {
               <li className="rounded-xl bg-temple-bg/95 px-3.5 py-2.5 shadow-2xs">
                 <p className="font-hindi font-bold text-temple-maroon">
                   {t({
-                    hi: "स्तंभन शक्ति का आध्यात्मिक अर्थ:",
+                    hi: "à¤¸à¥à¤¤à¤‚à¤­à¤¨ à¤¶à¤•à¥à¤¤à¤¿ à¤•à¤¾ à¤†à¤§à¥à¤¯à¤¾à¤¤à¥à¤®à¤¿à¤• à¤…à¤°à¥à¤¥:",
                     en: "Spiritual Meaning of Stambhan:",
                   })}
                 </p>
                 <p className="mt-0.5">
                   {t({
-                    hi: "‘स्तंभन’ का वास्तविक भाव मन की चंचलता, व्यर्थ वाणी, क्रोध और जीवन की अवरोधक ऊर्जाओं को शांत कर संतुलन स्थापित करना है।",
+                    hi: "â€˜à¤¸à¥à¤¤à¤‚à¤­à¤¨â€™ à¤•à¤¾ à¤µà¤¾à¤¸à¥à¤¤à¤µà¤¿à¤• à¤­à¤¾à¤µ à¤®à¤¨ à¤•à¥€ à¤šà¤‚à¤šà¤²à¤¤à¤¾, à¤µà¥à¤¯à¤°à¥à¤¥ à¤µà¤¾à¤£à¥€, à¤•à¥à¤°à¥‹à¤§ à¤”à¤° à¤œà¥€à¤µà¤¨ à¤•à¥€ à¤…à¤µà¤°à¥‹à¤§à¤• à¤Šà¤°à¥à¤œà¤¾à¤“à¤‚ à¤•à¥‹ à¤¶à¤¾à¤‚à¤¤ à¤•à¤° à¤¸à¤‚à¤¤à¥à¤²à¤¨ à¤¸à¥à¤¥à¤¾à¤ªà¤¿à¤¤ à¤•à¤°à¤¨à¤¾ à¤¹à¥ˆà¥¤",
                     en: "In spiritual tradition, Stambhan signifies calming inner restlessness, harsh speech, and obstacles to restore balance.",
                   })}
                 </p>
@@ -279,14 +279,14 @@ export default function MandirPage() {
         <section className="mt-12">
           <div className="flex items-center justify-center gap-2 text-center sm:gap-3">
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <h2 className="font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-3xl">
               {t({
-                hi: "॥ मंदिर की प्रमुख खूबियां ॥",
+                hi: "à¥¥ à¤®à¤‚à¤¦à¤¿à¤° à¤•à¥€ à¤ªà¥à¤°à¤®à¥à¤– à¤–à¥‚à¤¬à¤¿à¤¯à¤¾à¤‚ à¥¥",
                 en: "|| Key Highlights of the Temple ||",
               })}
             </h2>
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
           </div>
 
@@ -310,7 +310,7 @@ export default function MandirPage() {
         {/* 4. MANDIR DARSHAN GALLERY ROW */}
         <section className="mt-12">
           <h2 className="text-center font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-3xl">
-            🪷 {t({ hi: "मंदिर परिसर की झलकियां", en: "Temple Darshan Views" })} 🪷
+            ðŸª· {t({ hi: "à¤®à¤‚à¤¦à¤¿à¤° à¤ªà¤°à¤¿à¤¸à¤° à¤•à¥€ à¤à¤²à¤•à¤¿à¤¯à¤¾à¤‚", en: "Temple Darshan Views" })} ðŸª·
           </h2>
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -341,14 +341,14 @@ export default function MandirPage() {
         {/* 5. AANE-JANE KA RASTA + PROPER MAP */}
         <section className="mt-12 rounded-3xl border border-temple-border bg-temple-surface p-5 shadow-2xs sm:p-8">
           <div className="flex items-center justify-center gap-2 text-center">
-            <span className="text-temple-saffron">📍</span>
+            <span className="text-temple-saffron">ðŸ“</span>
             <h2 className="font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-3xl">
               {t({
-                hi: "मंदिर आने-जाने का रास्ता एवं मानचित्र",
+                hi: "à¤®à¤‚à¤¦à¤¿à¤° à¤†à¤¨à¥‡-à¤œà¤¾à¤¨à¥‡ à¤•à¤¾ à¤°à¤¾à¤¸à¥à¤¤à¤¾ à¤à¤µà¤‚ à¤®à¤¾à¤¨à¤šà¤¿à¤¤à¥à¤°",
                 en: "How to Reach & Temple Map",
               })}
             </h2>
-            <span className="text-temple-saffron">📍</span>
+            <span className="text-temple-saffron">ðŸ“</span>
           </div>
 
           <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-12">
@@ -374,7 +374,7 @@ export default function MandirPage() {
               <div className="rounded-2xl border border-temple-gold bg-white p-4 text-center shadow-2xs">
                 <p className="font-hindi text-xs font-bold text-temple-maroon sm:text-sm">
                   {t({
-                    hi: "पंडित पंकज शर्मा जी से मार्गदर्शन व बुकिंग के लिए संपर्क करें",
+                    hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€ à¤¸à¥‡ à¤®à¤¾à¤°à¥à¤—à¤¦à¤°à¥à¤¶à¤¨ à¤µ à¤¬à¥à¤•à¤¿à¤‚à¤— à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¤‚à¤ªà¤°à¥à¤• à¤•à¤°à¥‡à¤‚",
                     en: "Contact Pandit Pankaj Sharma Ji for Guidance & Booking",
                   })}
                 </p>
@@ -383,7 +383,7 @@ export default function MandirPage() {
                     href={`tel:${PANDIT_INFO.primaryPhone}`}
                     className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E57C0E] via-temple-saffron to-temple-gold px-4 py-2 text-xs font-bold text-white shadow-2xs transition hover:brightness-95"
                   >
-                    <span>📞</span>
+                    <span>ðŸ“ž</span>
                     <span>{t(UI_LABELS.callNow)}</span>
                   </a>
                   <a
@@ -414,7 +414,7 @@ export default function MandirPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-temple-border bg-temple-card px-4 py-3">
                 <p className="text-xs font-semibold text-temple-maroon">
-                  📍 {t(PANDIT_INFO.templeName)} — {t(PANDIT_INFO.location)}
+                  ðŸ“ {t(PANDIT_INFO.templeName)} â€” {t(PANDIT_INFO.location)}
                 </p>
                 <a
                   href={mapOpenUrl}
@@ -424,8 +424,8 @@ export default function MandirPage() {
                 >
                   <span>
                     {t({
-                      hi: "Google Maps में खोलें →",
-                      en: "Open in Google Maps →",
+                      hi: "Google Maps à¤®à¥‡à¤‚ à¤–à¥‹à¤²à¥‡à¤‚ â†’",
+                      en: "Open in Google Maps â†’",
                     })}
                   </span>
                 </a>

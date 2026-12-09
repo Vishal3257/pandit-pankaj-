@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useMemo, useState } from "react";
 import { LocalizedString, useLanguage } from "@/context/LanguageContext";
@@ -31,13 +31,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/pandit/pandit-1.jpg",
     fallbacks: ["/logo.jpg"],
     category: "pandit-ji",
-    badge: { hi: "पंडित जी", en: "Pandit Ji" },
+    badge: { hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€", en: "Pandit Ji" },
     title: {
-      hi: "पंडित पंकज शर्मा जी — वैदिक साधना",
-      en: "Pandit Pankaj Sharma Ji — Vedic Sadhna",
+      hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€ â€” à¤µà¥ˆà¤¦à¤¿à¤• à¤¸à¤¾à¤§à¤¨à¤¾",
+      en: "Pandit Pankaj Sharma Ji â€” Vedic Sadhna",
     },
     subtitle: {
-      hi: "माँ बगलामुखी मंदिर, नलखेड़ा के पूज्य पंडित पंकज शर्मा जी।",
+      hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤®à¤‚à¤¦à¤¿à¤°, à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤•à¥‡ à¤ªà¥‚à¤œà¥à¤¯ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€à¥¤",
       en: "Revered Pandit Pankaj Sharma Ji at Maa Baglamukhi Temple, Nalkheda.",
     },
     isPortrait: true,
@@ -47,13 +47,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/pandit/pandit-2.jpg",
     fallbacks: ["/media/pandit/pandit-1.jpg", "/logo.jpg"],
     category: "pandit-ji",
-    badge: { hi: "पंडित जी", en: "Pandit Ji" },
+    badge: { hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€", en: "Pandit Ji" },
     title: {
-      hi: "पंडित पंकज शर्मा जी — पीतांबर दर्शन",
-      en: "Pandit Pankaj Sharma Ji — Darshan",
+      hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€ â€” à¤ªà¥€à¤¤à¤¾à¤‚à¤¬à¤° à¤¦à¤°à¥à¤¶à¤¨",
+      en: "Pandit Pankaj Sharma Ji â€” Darshan",
     },
     subtitle: {
-      hi: "धार्मिक सेवा एवं शास्त्रानुसार मार्गदर्शन के लिए समर्पित।",
+      hi: "à¤§à¤¾à¤°à¥à¤®à¤¿à¤• à¤¸à¥‡à¤µà¤¾ à¤à¤µà¤‚ à¤¶à¤¾à¤¸à¥à¤¤à¥à¤°à¤¾à¤¨à¥à¤¸à¤¾à¤° à¤®à¤¾à¤°à¥à¤—à¤¦à¤°à¥à¤¶à¤¨ à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¤®à¤°à¥à¤ªà¤¿à¤¤à¥¤",
       en: "Dedicated to spiritual service and Vedic guidance.",
     },
     isPortrait: true,
@@ -63,13 +63,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/pandit/pandit-3.jpg",
     fallbacks: ["/media/pandit/pandit-1.jpg", "/logo.jpg"],
     category: "pandit-ji",
-    badge: { hi: "पंडित जी", en: "Pandit Ji" },
+    badge: { hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€", en: "Pandit Ji" },
     title: {
-      hi: "पंडित पंकज शर्मा जी — नलखेड़ा धाम",
-      en: "Pandit Pankaj Sharma Ji — Nalkheda Dham",
+      hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€ â€” à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤§à¤¾à¤®",
+      en: "Pandit Pankaj Sharma Ji â€” Nalkheda Dham",
     },
     subtitle: {
-      hi: "उज्जैन कर्मकांड प्रशिक्षित एवं 7+ वर्षों का अनुष्ठान अनुभव।",
+      hi: "à¤‰à¤œà¥à¤œà¥ˆà¤¨ à¤•à¤°à¥à¤®à¤•à¤¾à¤‚à¤¡ à¤ªà¥à¤°à¤¶à¤¿à¤•à¥à¤·à¤¿à¤¤ à¤à¤µà¤‚ 7+ à¤µà¤°à¥à¤·à¥‹à¤‚ à¤•à¤¾ à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨ à¤…à¤¨à¥à¤­à¤µà¥¤",
       en: "Ujjain-trained Vedic priest with 7+ years of experience.",
     },
     isPortrait: true,
@@ -79,13 +79,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/pandit/pandit-4.jpg",
     fallbacks: ["/media/pandit/pandit-1.jpg", "/logo.jpg"],
     category: "pandit-shrdhalu",
-    badge: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+    badge: { hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€ à¤à¤µà¤‚ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥", en: "Pandit Ji & Devotees" },
     title: {
-      hi: "माँ बगलामुखी मंदिर परिसर में पंडित जी एवं भक्तगण",
+      hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤®à¤‚à¤¦à¤¿à¤° à¤ªà¤°à¤¿à¤¸à¤° à¤®à¥‡à¤‚ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€ à¤à¤µà¤‚ à¤­à¤•à¥à¤¤à¤—à¤£",
       en: "Pandit Ji & Devotees at Temple Premises",
     },
     subtitle: {
-      hi: "नलखेड़ा मंदिर दर्शन एवं श्रद्धालुओं के साथ पावन क्षण।",
+      hi: "à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤®à¤‚à¤¦à¤¿à¤° à¤¦à¤°à¥à¤¶à¤¨ à¤à¤µà¤‚ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥à¤“à¤‚ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤ªà¤¾à¤µà¤¨ à¤•à¥à¤·à¤£à¥¤",
       en: "Sacred darshan moments with devotees at Nalkheda.",
     },
   },
@@ -94,13 +94,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/gallery/gallery-1.jpg",
     fallbacks: ["/media/pandit/pandit-2.jpg", "/logo.jpg"],
     category: "pandit-shrdhalu",
-    badge: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+    badge: { hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€ à¤à¤µà¤‚ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥", en: "Pandit Ji & Devotees" },
     title: {
-      hi: "पंडित पंकज शर्मा जी के साथ श्रद्धालु परिवार",
+      hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥ à¤ªà¤°à¤¿à¤µà¤¾à¤°",
       en: "Devotee Family with Pandit Pankaj Sharma Ji",
     },
     subtitle: {
-      hi: "माँ बगलामुखी आशीर्वाद एवं दर्शन स्मृति।",
+      hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤†à¤¶à¥€à¤°à¥à¤µà¤¾à¤¦ à¤à¤µà¤‚ à¤¦à¤°à¥à¤¶à¤¨ à¤¸à¥à¤®à¥ƒà¤¤à¤¿à¥¤",
       en: "Sacred blessings and darshan memory.",
     },
   },
@@ -109,13 +109,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/gallery/gallery-2.jpg",
     fallbacks: ["/media/pandit/pandit-3.jpg", "/logo.jpg"],
     category: "pandit-shrdhalu",
-    badge: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+    badge: { hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€ à¤à¤µà¤‚ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥", en: "Pandit Ji & Devotees" },
     title: {
-      hi: "वैदिक पुरोहितगण एवं श्रद्धालु आशीर्वाद",
+      hi: "à¤µà¥ˆà¤¦à¤¿à¤• à¤ªà¥à¤°à¥‹à¤¹à¤¿à¤¤à¤—à¤£ à¤à¤µà¤‚ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥ à¤†à¤¶à¥€à¤°à¥à¤µà¤¾à¤¦",
       en: "Vedic Priests & Devotee Blessings",
     },
     subtitle: {
-      hi: "पीतांबर वस्त्र एवं पारंपरिक आध्यात्मिक सेवा।",
+      hi: "à¤ªà¥€à¤¤à¤¾à¤‚à¤¬à¤° à¤µà¤¸à¥à¤¤à¥à¤° à¤à¤µà¤‚ à¤ªà¤¾à¤°à¤‚à¤ªà¤°à¤¿à¤• à¤†à¤§à¥à¤¯à¤¾à¤¤à¥à¤®à¤¿à¤• à¤¸à¥‡à¤µà¤¾à¥¤",
       en: "Traditional attire and sacred guidance.",
     },
   },
@@ -124,13 +124,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/gallery/gallery-4.jpg",
     fallbacks: ["/media/pandit/pandit-4.jpg", "/logo.jpg"],
     category: "pandit-shrdhalu",
-    badge: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+    badge: { hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€ à¤à¤µà¤‚ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥", en: "Pandit Ji & Devotees" },
     title: {
-      hi: "अनुष्ठान उपरांत श्रद्धालुओं के साथ पावन क्षण",
+      hi: "à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨ à¤‰à¤ªà¤°à¤¾à¤‚à¤¤ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥à¤“à¤‚ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤ªà¤¾à¤µà¤¨ à¤•à¥à¤·à¤£",
       en: "Sacred Moment with Devotees After Ritual",
     },
     subtitle: {
-      hi: "नलखेड़ा में पूजन संपन्न होने की स्मृति।",
+      hi: "à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤®à¥‡à¤‚ à¤ªà¥‚à¤œà¤¨ à¤¸à¤‚à¤ªà¤¨à¥à¤¨ à¤¹à¥‹à¤¨à¥‡ à¤•à¥€ à¤¸à¥à¤®à¥ƒà¤¤à¤¿à¥¤",
       en: "Cherished moment after completing rituals at Nalkheda.",
     },
   },
@@ -139,13 +139,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/gallery/gallery-6.jpg",
     fallbacks: ["/media/havan/havan-1.jpg", "/media/havan/havan-2.jpg"],
     category: "havan",
-    badge: { hi: "हवन यज्ञ", en: "Havan Yagya" },
+    badge: { hi: "à¤¹à¤µà¤¨ à¤¯à¤œà¥à¤ž", en: "Havan Yagya" },
     title: {
-      hi: "हवन कुंड, अग्नि एवं दिव्य सामग्री",
+      hi: "à¤¹à¤µà¤¨ à¤•à¥à¤‚à¤¡, à¤…à¤—à¥à¤¨à¤¿ à¤à¤µà¤‚ à¤¦à¤¿à¤µà¥à¤¯ à¤¸à¤¾à¤®à¤—à¥à¤°à¥€",
       en: "Havan Kund, Sacred Fire & Offerings",
     },
     subtitle: {
-      hi: "शास्त्रोक्त मंत्रोच्चार एवं जड़ी-बूटियों के साथ हवन।",
+      hi: "à¤¶à¤¾à¤¸à¥à¤¤à¥à¤°à¥‹à¤•à¥à¤¤ à¤®à¤‚à¤¤à¥à¤°à¥‹à¤šà¥à¤šà¤¾à¤° à¤à¤µà¤‚ à¤œà¤¡à¤¼à¥€-à¤¬à¥‚à¤Ÿà¤¿à¤¯à¥‹à¤‚ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤¹à¤µà¤¨à¥¤",
       en: "Havan performed with Vedic chanting and sacred items.",
     },
   },
@@ -154,13 +154,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/gallery/gallery-5.jpg",
     fallbacks: ["/media/havan/havan-2.jpg", "/media/havan/havan-1.jpg"],
     category: "havan",
-    badge: { hi: "हवन यज्ञ", en: "Havan Yagya" },
+    badge: { hi: "à¤¹à¤µà¤¨ à¤¯à¤œà¥à¤ž", en: "Havan Yagya" },
     title: {
-      hi: "हवन वेदी एवं विशेष संकल्प व्यवस्था",
+      hi: "à¤¹à¤µà¤¨ à¤µà¥‡à¤¦à¥€ à¤à¤µà¤‚ à¤µà¤¿à¤¶à¥‡à¤· à¤¸à¤‚à¤•à¤²à¥à¤ª à¤µà¥à¤¯à¤µà¤¸à¥à¤¥à¤¾",
       en: "Havan Altar & Sacred Sankalp Setup",
     },
     subtitle: {
-      hi: "माँ बगलामुखी साधना हेतु व्यवस्थित हवन कुंड।",
+      hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤¸à¤¾à¤§à¤¨à¤¾ à¤¹à¥‡à¤¤à¥ à¤µà¥à¤¯à¤µà¤¸à¥à¤¥à¤¿à¤¤ à¤¹à¤µà¤¨ à¤•à¥à¤‚à¤¡à¥¤",
       en: "Structured Havan setup for Maa Baglamukhi worship.",
     },
   },
@@ -169,13 +169,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/gallery/gallery-3.jpg",
     fallbacks: ["/media/havan/havan-1.jpg", "/media/mandir/mandir-1.jpg"],
     category: "havan",
-    badge: { hi: "हवन एवं श्रद्धालु", en: "Havan & Devotees" },
+    badge: { hi: "à¤¹à¤µà¤¨ à¤à¤µà¤‚ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥", en: "Havan & Devotees" },
     title: {
-      hi: "हवन कुंड के समीप श्रद्धालु एवं आहुति",
+      hi: "à¤¹à¤µà¤¨ à¤•à¥à¤‚à¤¡ à¤•à¥‡ à¤¸à¤®à¥€à¤ª à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥ à¤à¤µà¤‚ à¤†à¤¹à¥à¤¤à¤¿",
       en: "Devotees & Offerings Around Havan Kund",
     },
     subtitle: {
-      hi: "भक्तों की श्रद्धा के साथ विशेष हवन अनुष्ठान।",
+      hi: "à¤­à¤•à¥à¤¤à¥‹à¤‚ à¤•à¥€ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤µà¤¿à¤¶à¥‡à¤· à¤¹à¤µà¤¨ à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨à¥¤",
       en: "Special Havan ritual with devotees.",
     },
   },
@@ -184,13 +184,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/services/mata-baglamukhi.jpg",
     fallbacks: ["/media/mandir/mandir-1.jpg", "/logo.jpg"],
     category: "puja",
-    badge: { hi: "पूजा अनुष्ठान", en: "Puja Ritual" },
+    badge: { hi: "à¤ªà¥‚à¤œà¤¾ à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨", en: "Puja Ritual" },
     title: {
-      hi: "माँ बगलामुखी दिव्य पूजन स्वरूप",
+      hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤¦à¤¿à¤µà¥à¤¯ à¤ªà¥‚à¤œà¤¨ à¤¸à¥à¤µà¤°à¥‚à¤ª",
       en: "Sacred Form of Maa Baglamukhi",
     },
     subtitle: {
-      hi: "शक्ति, विजय एवं कृपा हेतु पूजन।",
+      hi: "à¤¶à¤•à¥à¤¤à¤¿, à¤µà¤¿à¤œà¤¯ à¤à¤µà¤‚ à¤•à¥ƒà¤ªà¤¾ à¤¹à¥‡à¤¤à¥ à¤ªà¥‚à¤œà¤¨à¥¤",
       en: "Worship for strength and divine grace.",
     },
   },
@@ -199,13 +199,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/services/puja-samagri.jpg",
     fallbacks: ["/media/havan/havan-1.jpg", "/logo.jpg"],
     category: "puja",
-    badge: { hi: "पूजा सामग्री", en: "Puja Samagri" },
+    badge: { hi: "à¤ªà¥‚à¤œà¤¾ à¤¸à¤¾à¤®à¤—à¥à¤°à¥€", en: "Puja Samagri" },
     title: {
-      hi: "शुद्ध वैदिक पूजा थाल एवं सामग्री",
+      hi: "à¤¶à¥à¤¦à¥à¤§ à¤µà¥ˆà¤¦à¤¿à¤• à¤ªà¥‚à¤œà¤¾ à¤¥à¤¾à¤² à¤à¤µà¤‚ à¤¸à¤¾à¤®à¤—à¥à¤°à¥€",
       en: "Pure Vedic Puja Thali & Items",
     },
     subtitle: {
-      hi: "पारंपरिक पूजन सामग्री एवं दीप।",
+      hi: "à¤ªà¤¾à¤°à¤‚à¤ªà¤°à¤¿à¤• à¤ªà¥‚à¤œà¤¨ à¤¸à¤¾à¤®à¤—à¥à¤°à¥€ à¤à¤µà¤‚ à¤¦à¥€à¤ªà¥¤",
       en: "Traditional sacred items and lamp.",
     },
   },
@@ -214,13 +214,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/services/kundli-vishleshan.jpg",
     fallbacks: ["/media/services/rudraksha-ratna.jpg", "/logo.jpg"],
     category: "puja",
-    badge: { hi: "ज्योतिष एवं रुद्राक्ष", en: "Jyotish & Rudraksha" },
+    badge: { hi: "à¤œà¥à¤¯à¥‹à¤¤à¤¿à¤· à¤à¤µà¤‚ à¤°à¥à¤¦à¥à¤°à¤¾à¤•à¥à¤·", en: "Jyotish & Rudraksha" },
     title: {
-      hi: "जन्मकुंडली एवं रुद्राक्ष मार्गदर्शन",
+      hi: "à¤œà¤¨à¥à¤®à¤•à¥à¤‚à¤¡à¤²à¥€ à¤à¤µà¤‚ à¤°à¥à¤¦à¥à¤°à¤¾à¤•à¥à¤· à¤®à¤¾à¤°à¥à¤—à¤¦à¤°à¥à¤¶à¤¨",
       en: "Kundli & Rudraksha Guidance",
     },
     subtitle: {
-      hi: "शुभ मुहूर्त एवं जीवन मार्गदर्शन।",
+      hi: "à¤¶à¥à¤­ à¤®à¥à¤¹à¥‚à¤°à¥à¤¤ à¤à¤µà¤‚ à¤œà¥€à¤µà¤¨ à¤®à¤¾à¤°à¥à¤—à¤¦à¤°à¥à¤¶à¤¨à¥¤",
       en: "Auspicious Muhurat and guidance.",
     },
   },
@@ -229,13 +229,13 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/mandir/mandir-1.jpg",
     fallbacks: ["/media/mandir/mandir-2.jpg", "/logo.jpg"],
     category: "mandir",
-    badge: { hi: "मंदिर दर्शन", en: "Temple Darshan" },
+    badge: { hi: "à¤®à¤‚à¤¦à¤¿à¤° à¤¦à¤°à¥à¤¶à¤¨", en: "Temple Darshan" },
     title: {
-      hi: "माँ बगलामुखी मंदिर, नलखेड़ा दर्शन",
+      hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤®à¤‚à¤¦à¤¿à¤°, à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤¦à¤°à¥à¤¶à¤¨",
       en: "Maa Baglamukhi Temple, Nalkheda",
     },
     subtitle: {
-      hi: "नलखेड़ा सिद्धपीठ मंदिर की पावन झलक।",
+      hi: "à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ à¤¸à¤¿à¤¦à¥à¤§à¤ªà¥€à¤  à¤®à¤‚à¤¦à¤¿à¤° à¤•à¥€ à¤ªà¤¾à¤µà¤¨ à¤à¤²à¤•à¥¤",
       en: "Sacred glimpse of Nalkheda Siddhapeeth.",
     },
   },
@@ -244,28 +244,28 @@ const GALLERY_ITEMS: GalleryPhoto[] = [
     src: "/media/mandir/mandir-2.jpg",
     fallbacks: ["/media/mandir/mandir-3.jpg", "/media/mandir/mandir-1.jpg"],
     category: "mandir",
-    badge: { hi: "मंदिर दर्शन", en: "Temple Darshan" },
+    badge: { hi: "à¤®à¤‚à¤¦à¤¿à¤° à¤¦à¤°à¥à¤¶à¤¨", en: "Temple Darshan" },
     title: {
-      hi: "सिद्धपीठ प्रांगण एवं शिखर दर्शन",
+      hi: "à¤¸à¤¿à¤¦à¥à¤§à¤ªà¥€à¤  à¤ªà¥à¤°à¤¾à¤‚à¤—à¤£ à¤à¤µà¤‚ à¤¶à¤¿à¤–à¤° à¤¦à¤°à¥à¤¶à¤¨",
       en: "Siddhapeeth Courtyard & Shikhar",
     },
     subtitle: {
-      hi: "आस्था और भक्ति का दिव्य धाम।",
+      hi: "à¤†à¤¸à¥à¤¥à¤¾ à¤”à¤° à¤­à¤•à¥à¤¤à¤¿ à¤•à¤¾ à¤¦à¤¿à¤µà¥à¤¯ à¤§à¤¾à¤®à¥¤",
       en: "Sacred temple premises at Nalkheda.",
     },
   },
 ];
 
 const FILTER_TABS: { key: GalleryCategory; label: LocalizedString }[] = [
-  { key: "all", label: { hi: "सभी फोटो", en: "All Photos" } },
-  { key: "pandit-ji", label: { hi: "पंडित जी", en: "Pandit Ji" } },
+  { key: "all", label: { hi: "à¤¸à¤­à¥€ à¤«à¥‹à¤Ÿà¥‹", en: "All Photos" } },
+  { key: "pandit-ji", label: { hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€", en: "Pandit Ji" } },
   {
     key: "pandit-shrdhalu",
-    label: { hi: "पंडित जी एवं श्रद्धालु", en: "Pandit Ji & Devotees" },
+    label: { hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€ à¤à¤µà¤‚ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥", en: "Pandit Ji & Devotees" },
   },
-  { key: "havan", label: { hi: "हवन यज्ञ", en: "Havan Yagya" } },
-  { key: "puja", label: { hi: "पूजा अनुष्ठान", en: "Puja Rituals" } },
-  { key: "mandir", label: { hi: "मंदिर दर्शन", en: "Temple Darshan" } },
+  { key: "havan", label: { hi: "à¤¹à¤µà¤¨ à¤¯à¤œà¥à¤ž", en: "Havan Yagya" } },
+  { key: "puja", label: { hi: "à¤ªà¥‚à¤œà¤¾ à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨", en: "Puja Rituals" } },
+  { key: "mandir", label: { hi: "à¤®à¤‚à¤¦à¤¿à¤° à¤¦à¤°à¥à¤¶à¤¨", en: "Temple Darshan" } },
 ];
 
 function SmartGalleryImg({
@@ -368,18 +368,18 @@ export default function GalleryPage() {
           <div className="text-center lg:col-span-7 lg:text-left">
             <p className="font-hindi text-xs font-bold text-temple-saffron-dark sm:text-sm">
               {t({
-                hi: "— ॥ हमारी दिव्य झलकियां ॥ —",
-                en: "— || Our Sacred Glimpses || —",
+                hi: "â€” à¥¥ à¤¹à¤®à¤¾à¤°à¥€ à¤¦à¤¿à¤µà¥à¤¯ à¤à¤²à¤•à¤¿à¤¯à¤¾à¤‚ à¥¥ â€”",
+                en: "â€” || Our Sacred Glimpses || â€”",
               })}
             </p>
 
             <h1 className="mt-1 font-hindi text-3xl font-bold leading-normal text-temple-maroon sm:text-5xl">
-              {t({ hi: "गैलरी", en: "Gallery" })}
+              {t({ hi: "à¤—à¥ˆà¤²à¤°à¥€", en: "Gallery" })}
             </h1>
 
             <p className="mt-1.5 font-hindi text-xs font-bold leading-relaxed text-temple-text/90 sm:text-base">
               {t({
-                hi: "पंडित पंकज शर्मा जी, श्रद्धालु परिवार, हवन यज्ञ, पूजा अनुष्ठान और मंदिर दर्शन की संपूर्ण झलकियां।",
+                hi: "à¤ªà¤‚à¤¡à¤¿à¤¤ à¤ªà¤‚à¤•à¤œ à¤¶à¤°à¥à¤®à¤¾ à¤œà¥€, à¤¶à¥à¤°à¤¦à¥à¤§à¤¾à¤²à¥ à¤ªà¤°à¤¿à¤µà¤¾à¤°, à¤¹à¤µà¤¨ à¤¯à¤œà¥à¤ž, à¤ªà¥‚à¤œà¤¾ à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨ à¤”à¤° à¤®à¤‚à¤¦à¤¿à¤° à¤¦à¤°à¥à¤¶à¤¨ à¤•à¥€ à¤¸à¤‚à¤ªà¥‚à¤°à¥à¤£ à¤à¤²à¤•à¤¿à¤¯à¤¾à¤‚à¥¤",
                 en: "Complete glimpses of Pandit Pankaj Sharma Ji, devotees, Havan Yagya, Puja rituals, and temple darshan.",
               })}
             </p>
@@ -391,13 +391,13 @@ export default function GalleryPage() {
               >
                 <span>
                   {t({
-                    hi: "फोटो स्लाइडर देखें →",
-                    en: "View Photo Slider →",
+                    hi: "à¤«à¥‹à¤Ÿà¥‹ à¤¸à¥à¤²à¤¾à¤‡à¤¡à¤° à¤¦à¥‡à¤–à¥‡à¤‚ â†’",
+                    en: "View Photo Slider â†’",
                   })}
                 </span>
               </a>
               <span className="rounded-full border border-temple-gold bg-white/90 px-3.5 py-1.5 text-xs font-bold text-temple-maroon">
-                {GALLERY_ITEMS.length} {t({ hi: "दिव्य चित्र", en: "Photos" })}
+                {GALLERY_ITEMS.length} {t({ hi: "à¤¦à¤¿à¤µà¥à¤¯ à¤šà¤¿à¤¤à¥à¤°", en: "Photos" })}
               </span>
             </div>
           </div>
@@ -444,7 +444,7 @@ export default function GalleryPage() {
                   aria-label="Previous slide"
                   className="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-temple-gold bg-white/95 text-lg font-bold text-temple-maroon shadow transition hover:scale-105"
                 >
-                  ‹
+                  â€¹
                 </button>
                 <button
                   type="button"
@@ -452,7 +452,7 @@ export default function GalleryPage() {
                   aria-label="Next slide"
                   className="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-temple-gold bg-white/95 text-lg font-bold text-temple-maroon shadow transition hover:scale-105"
                 >
-                  ›
+                  â€º
                 </button>
               </div>
 
@@ -477,7 +477,7 @@ export default function GalleryPage() {
                     onClick={() => setLightboxItem(activeSlide)}
                     className="rounded-full bg-gradient-to-r from-[#E57C0E] via-temple-saffron to-temple-gold px-5 py-2 text-xs font-bold text-white shadow-2xs transition hover:brightness-95 sm:text-sm"
                   >
-                    {t({ hi: "पूरी बड़ी फोटो देखें", en: "View Full Photo" })}
+                    {t({ hi: "à¤ªà¥‚à¤°à¥€ à¤¬à¤¡à¤¼à¥€ à¤«à¥‹à¤Ÿà¥‹ à¤¦à¥‡à¤–à¥‡à¤‚", en: "View Full Photo" })}
                   </button>
 
                   <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -562,13 +562,13 @@ export default function GalleryPage() {
           <div>
             <h2 className="font-hindi text-xl font-bold text-temple-maroon sm:text-2xl">
               {t({
-                hi: "दिव्य क्षणों का हिस्सा बनें...",
+                hi: "à¤¦à¤¿à¤µà¥à¤¯ à¤•à¥à¤·à¤£à¥‹à¤‚ à¤•à¤¾ à¤¹à¤¿à¤¸à¥à¤¸à¤¾ à¤¬à¤¨à¥‡à¤‚...",
                 en: "Be a Part of Sacred Moments...",
               })}
             </h2>
             <p className="mt-1 text-xs font-medium text-temple-text/85 sm:text-sm">
               {t({
-                hi: "माँ बगलामुखी की कृपा से पूजा या हवन बुकिंग के लिए संपर्क करें।",
+                hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤•à¥€ à¤•à¥ƒà¤ªà¤¾ à¤¸à¥‡ à¤ªà¥‚à¤œà¤¾ à¤¯à¤¾ à¤¹à¤µà¤¨ à¤¬à¥à¤•à¤¿à¤‚à¤— à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¤‚à¤ªà¤°à¥à¤• à¤•à¤°à¥‡à¤‚à¥¤",
                 en: "Connect for Puja or Havan booking with Maa Baglamukhi's blessings.",
               })}
             </p>
@@ -588,7 +588,7 @@ export default function GalleryPage() {
               href={`tel:${PANDIT_INFO.primaryPhone}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-temple-saffron bg-white px-4 py-2.5 text-xs font-bold text-temple-maroon transition hover:bg-temple-card sm:text-sm"
             >
-              <span>📞</span>
+              <span>ðŸ“ž</span>
               <span>{t(UI_LABELS.callNow)}</span>
             </a>
           </div>
@@ -614,7 +614,7 @@ export default function GalleryPage() {
                 onClick={() => setLightboxItem(null)}
                 className="rounded-lg border border-temple-border bg-white px-2.5 py-1 text-xs font-bold text-temple-maroon"
               >
-                ✕
+                âœ•
               </button>
             </div>
             <div className="flex items-center justify-center bg-black/95 p-2">

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { LocalizedString, useLanguage } from "@/context/LanguageContext";
@@ -18,105 +18,105 @@ interface PujaCardItem {
 const EIGHT_PUJA_SERVICES: PujaCardItem[] = [
   {
     id: "baglamukhi-puja",
-    title: { hi: "बगलामुखी पूजा", en: "Baglamukhi Puja" },
+    title: { hi: "à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤ªà¥‚à¤œà¤¾", en: "Baglamukhi Puja" },
     subtitle: {
-      hi: "शत्रु नाश, विजय और संकट निवारण के लिए।",
+      hi: "à¤¶à¤¤à¥à¤°à¥ à¤¨à¤¾à¤¶, à¤µà¤¿à¤œà¤¯ à¤”à¤° à¤¸à¤‚à¤•à¤Ÿ à¤¨à¤¿à¤µà¤¾à¤°à¤£ à¤•à¥‡ à¤²à¤¿à¤à¥¤",
       en: "For victory, strength & obstacle relief.",
     },
     image: "/media/services/mata-baglamukhi.jpg",
     whatsappText: {
-      hi: "नमस्ते पंडित जी, मुझे बगलामुखी पूजा के बारे में जानकारी व बुकिंग चाहिए।",
+      hi: "à¤¨à¤®à¤¸à¥à¤¤à¥‡ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€, à¤®à¥à¤à¥‡ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤ªà¥‚à¤œà¤¾ à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤µ à¤¬à¥à¤•à¤¿à¤‚à¤— à¤šà¤¾à¤¹à¤¿à¤à¥¤",
       en: "Namaste Pandit Ji, I need details and booking for Baglamukhi Puja.",
     },
   },
   {
     id: "havan-yagya",
-    title: { hi: "हवन एवं यज्ञ", en: "Havan & Yagya" },
+    title: { hi: "à¤¹à¤µà¤¨ à¤à¤µà¤‚ à¤¯à¤œà¥à¤ž", en: "Havan & Yagya" },
     subtitle: {
-      hi: "सर्वकल्याण और सकारात्मक ऊर्जा के लिए।",
+      hi: "à¤¸à¤°à¥à¤µà¤•à¤²à¥à¤¯à¤¾à¤£ à¤”à¤° à¤¸à¤•à¤¾à¤°à¤¾à¤¤à¥à¤®à¤• à¤Šà¤°à¥à¤œà¤¾ à¤•à¥‡ à¤²à¤¿à¤à¥¤",
       en: "For well-being & positive energy.",
     },
     image: "/media/havan/havan-1.jpg",
     whatsappText: {
-      hi: "नमस्ते पंडित जी, मुझे हवन एवं यज्ञ के बारे में जानकारी व बुकिंग चाहिए।",
+      hi: "à¤¨à¤®à¤¸à¥à¤¤à¥‡ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€, à¤®à¥à¤à¥‡ à¤¹à¤µà¤¨ à¤à¤µà¤‚ à¤¯à¤œà¥à¤ž à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤µ à¤¬à¥à¤•à¤¿à¤‚à¤— à¤šà¤¾à¤¹à¤¿à¤à¥¤",
       en: "Namaste Pandit Ji, I need details and booking for Havan & Yagya.",
     },
   },
   {
     id: "vishesh-anushthan",
-    title: { hi: "विशेष अनुष्ठान", en: "Special Anushthan" },
+    title: { hi: "à¤µà¤¿à¤¶à¥‡à¤· à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨", en: "Special Anushthan" },
     subtitle: {
-      hi: "विभिन्न धार्मिक अनुष्ठान के लिए।",
+      hi: "à¤µà¤¿à¤­à¤¿à¤¨à¥à¤¨ à¤§à¤¾à¤°à¥à¤®à¤¿à¤• à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨ à¤•à¥‡ à¤²à¤¿à¤à¥¤",
       en: "For dedicated sacred rituals.",
     },
     image: "/media/services/vishesh-anushthan.jpg",
     whatsappText: {
-      hi: "नमस्ते पंडित जी, मुझे विशेष अनुष्ठान के बारे में जानकारी व बुकिंग चाहिए।",
+      hi: "à¤¨à¤®à¤¸à¥à¤¤à¥‡ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€, à¤®à¥à¤à¥‡ à¤µà¤¿à¤¶à¥‡à¤· à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨ à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤µ à¤¬à¥à¤•à¤¿à¤‚à¤— à¤šà¤¾à¤¹à¤¿à¤à¥¤",
       en: "Namaste Pandit Ji, I need details and booking for Special Anushthan.",
     },
   },
   {
     id: "puja-samagri",
-    title: { hi: "पूजा सामग्री", en: "Puja Samagri" },
+    title: { hi: "à¤ªà¥‚à¤œà¤¾ à¤¸à¤¾à¤®à¤—à¥à¤°à¥€", en: "Puja Samagri" },
     subtitle: {
-      hi: "पूजा की संपूर्ण सामग्री एक ही स्थान पर।",
+      hi: "à¤ªà¥‚à¤œà¤¾ à¤•à¥€ à¤¸à¤‚à¤ªà¥‚à¤°à¥à¤£ à¤¸à¤¾à¤®à¤—à¥à¤°à¥€ à¤à¤• à¤¹à¥€ à¤¸à¥à¤¥à¤¾à¤¨ à¤ªà¤°à¥¤",
       en: "Pure & complete sacred items.",
     },
     image: "/media/services/puja-samagri.jpg",
     whatsappText: {
-      hi: "नमस्ते पंडित जी, मुझे शुद्ध पूजा सामग्री के बारे में जानकारी चाहिए।",
+      hi: "à¤¨à¤®à¤¸à¥à¤¤à¥‡ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€, à¤®à¥à¤à¥‡ à¤¶à¥à¤¦à¥à¤§ à¤ªà¥‚à¤œà¤¾ à¤¸à¤¾à¤®à¤—à¥à¤°à¥€ à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤šà¤¾à¤¹à¤¿à¤à¥¤",
       en: "Namaste Pandit Ji, I need details about pure Puja Samagri.",
     },
   },
   {
     id: "kundli-vishleshan",
-    title: { hi: "जन्मकुंडली विश्लेषण", en: "Kundli Analysis" },
+    title: { hi: "à¤œà¤¨à¥à¤®à¤•à¥à¤‚à¤¡à¤²à¥€ à¤µà¤¿à¤¶à¥à¤²à¥‡à¤·à¤£", en: "Kundli Analysis" },
     subtitle: {
-      hi: "जीवन की समस्याओं का ज्योतिषीय समाधान।",
+      hi: "à¤œà¥€à¤µà¤¨ à¤•à¥€ à¤¸à¤®à¤¸à¥à¤¯à¤¾à¤“à¤‚ à¤•à¤¾ à¤œà¥à¤¯à¥‹à¤¤à¤¿à¤·à¥€à¤¯ à¤¸à¤®à¤¾à¤§à¤¾à¤¨à¥¤",
       en: "Astrological guidance & Muhurat.",
     },
     image: "/media/services/kundli-vishleshan.jpg",
     whatsappText: {
-      hi: "नमस्ते पंडित जी, मुझे जन्मकुंडली विश्लेषण एवं मुहूर्त मार्गदर्शन चाहिए।",
+      hi: "à¤¨à¤®à¤¸à¥à¤¤à¥‡ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€, à¤®à¥à¤à¥‡ à¤œà¤¨à¥à¤®à¤•à¥à¤‚à¤¡à¤²à¥€ à¤µà¤¿à¤¶à¥à¤²à¥‡à¤·à¤£ à¤à¤µà¤‚ à¤®à¥à¤¹à¥‚à¤°à¥à¤¤ à¤®à¤¾à¤°à¥à¤—à¤¦à¤°à¥à¤¶à¤¨ à¤šà¤¾à¤¹à¤¿à¤à¥¤",
       en: "Namaste Pandit Ji, I need Kundli analysis and Muhurat guidance.",
     },
   },
   {
     id: "mahamantra-sadhna",
-    title: { hi: "सवा लाख महामंत्र साधना", en: "Sawa Lakh Mahamantra Sadhna" },
+    title: { hi: "à¤¸à¤µà¤¾ à¤²à¤¾à¤– à¤®à¤¹à¤¾à¤®à¤‚à¤¤à¥à¤° à¤¸à¤¾à¤§à¤¨à¤¾", en: "Sawa Lakh Mahamantra Sadhna" },
     subtitle: {
-      hi: "आध्यात्मिक उन्नति और मन की शांति के लिए।",
+      hi: "à¤†à¤§à¥à¤¯à¤¾à¤¤à¥à¤®à¤¿à¤• à¤‰à¤¨à¥à¤¨à¤¤à¤¿ à¤”à¤° à¤®à¤¨ à¤•à¥€ à¤¶à¤¾à¤‚à¤¤à¤¿ à¤•à¥‡ à¤²à¤¿à¤à¥¤",
       en: "For spiritual growth & inner peace.",
     },
     image: "/media/services/mahamantra-sadhna.jpg",
     whatsappText: {
-      hi: "नमस्ते पंडित जी, मुझे सवा लाख महामंत्र साधना के बारे में जानकारी चाहिए।",
+      hi: "à¤¨à¤®à¤¸à¥à¤¤à¥‡ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€, à¤®à¥à¤à¥‡ à¤¸à¤µà¤¾ à¤²à¤¾à¤– à¤®à¤¹à¤¾à¤®à¤‚à¤¤à¥à¤° à¤¸à¤¾à¤§à¤¨à¤¾ à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤šà¤¾à¤¹à¤¿à¤à¥¤",
       en: "Namaste Pandit Ji, I need details about Sawa Lakh Mahamantra Sadhna.",
     },
   },
   {
     id: "ashtak-havan",
-    title: { hi: "माँ बगलामुखी अष्टक हवन", en: "Baglamukhi Ashtak Havan" },
+    title: { hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤…à¤·à¥à¤Ÿà¤• à¤¹à¤µà¤¨", en: "Baglamukhi Ashtak Havan" },
     subtitle: {
-      hi: "सिद्धि, सुरक्षा और कष्ट निवारण हेतु।",
+      hi: "à¤¸à¤¿à¤¦à¥à¤§à¤¿, à¤¸à¥à¤°à¤•à¥à¤·à¤¾ à¤”à¤° à¤•à¤·à¥à¤Ÿ à¤¨à¤¿à¤µà¤¾à¤°à¤£ à¤¹à¥‡à¤¤à¥à¥¤",
       en: "For protection, Siddhi & relief.",
     },
     image: "/media/havan/havan-2.jpg",
     whatsappText: {
-      hi: "नमस्ते पंडित जी, मुझे माँ बगलामुखी अष्टक हवन के बारे में जानकारी चाहिए।",
+      hi: "à¤¨à¤®à¤¸à¥à¤¤à¥‡ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€, à¤®à¥à¤à¥‡ à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤…à¤·à¥à¤Ÿà¤• à¤¹à¤µà¤¨ à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤šà¤¾à¤¹à¤¿à¤à¥¤",
       en: "Namaste Pandit Ji, I need details about Baglamukhi Ashtak Havan.",
     },
   },
   {
     id: "rudraksha-ratna",
-    title: { hi: "रुद्राक्ष एवं रत्न संग्रह", en: "Rudraksha & Ratna" },
+    title: { hi: "à¤°à¥à¤¦à¥à¤°à¤¾à¤•à¥à¤· à¤à¤µà¤‚ à¤°à¤¤à¥à¤¨ à¤¸à¤‚à¤—à¥à¤°à¤¹", en: "Rudraksha & Ratna" },
     subtitle: {
-      hi: "शक्ति, शांति और समृद्धि के लिए उत्तम रत्न।",
+      hi: "à¤¶à¤•à¥à¤¤à¤¿, à¤¶à¤¾à¤‚à¤¤à¤¿ à¤”à¤° à¤¸à¤®à¥ƒà¤¦à¥à¤§à¤¿ à¤•à¥‡ à¤²à¤¿à¤ à¤‰à¤¤à¥à¤¤à¤® à¤°à¤¤à¥à¤¨à¥¤",
       en: "Sacred Rudraksha & gemstones.",
     },
     image: "/media/services/rudraksha-ratna.jpg",
     whatsappText: {
-      hi: "नमस्ते पंडित जी, मुझे रुद्राक्ष एवं रत्न संग्रह के बारे में जानकारी चाहिए।",
+      hi: "à¤¨à¤®à¤¸à¥à¤¤à¥‡ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€, à¤®à¥à¤à¥‡ à¤°à¥à¤¦à¥à¤°à¤¾à¤•à¥à¤· à¤à¤µà¤‚ à¤°à¤¤à¥à¤¨ à¤¸à¤‚à¤—à¥à¤°à¤¹ à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤šà¤¾à¤¹à¤¿à¤à¥¤",
       en: "Namaste Pandit Ji, I need details about Rudraksha & Ratna.",
     },
   },
@@ -130,28 +130,28 @@ const BOOKING_STEPS: {
 }[] = [
   {
     step: "1",
-    icon: "📅",
-    title: { hi: "सेवा का चयन करें", en: "Select Service" },
+    icon: "ðŸ“…",
+    title: { hi: "à¤¸à¥‡à¤µà¤¾ à¤•à¤¾ à¤šà¤¯à¤¨ à¤•à¤°à¥‡à¤‚", en: "Select Service" },
     desc: {
-      hi: "अपनी पसंद की पूजा या हवन सेवा चुनें",
+      hi: "à¤…à¤ªà¤¨à¥€ à¤ªà¤¸à¤‚à¤¦ à¤•à¥€ à¤ªà¥‚à¤œà¤¾ à¤¯à¤¾ à¤¹à¤µà¤¨ à¤¸à¥‡à¤µà¤¾ à¤šà¥à¤¨à¥‡à¤‚",
       en: "Choose your desired Puja or Havan",
     },
   },
   {
     step: "2",
-    icon: "📞",
-    title: { hi: "हमसे संपर्क करें", en: "Contact Pandit Ji" },
+    icon: "ðŸ“ž",
+    title: { hi: "à¤¹à¤®à¤¸à¥‡ à¤¸à¤‚à¤ªà¤°à¥à¤• à¤•à¤°à¥‡à¤‚", en: "Contact Pandit Ji" },
     desc: {
-      hi: "Call / WhatsApp के माध्यम से जुड़ें",
+      hi: "Call / WhatsApp à¤•à¥‡ à¤®à¤¾à¤§à¥à¤¯à¤® à¤¸à¥‡ à¤œà¥à¤¡à¤¼à¥‡à¤‚",
       en: "Connect via Call or WhatsApp",
     },
   },
   {
     step: "3",
-    icon: "✅",
-    title: { hi: "पूजा की पुष्टि करें", en: "Confirm Booking" },
+    icon: "âœ…",
+    title: { hi: "à¤ªà¥‚à¤œà¤¾ à¤•à¥€ à¤ªà¥à¤·à¥à¤Ÿà¤¿ à¤•à¤°à¥‡à¤‚", en: "Confirm Booking" },
     desc: {
-      hi: "शुभ मुहूर्त में पूजा / हवन संपन्न कराएं",
+      hi: "à¤¶à¥à¤­ à¤®à¥à¤¹à¥‚à¤°à¥à¤¤ à¤®à¥‡à¤‚ à¤ªà¥‚à¤œà¤¾ / à¤¹à¤µà¤¨ à¤¸à¤‚à¤ªà¤¨à¥à¤¨ à¤•à¤°à¤¾à¤à¤‚",
       en: "Perform ritual on auspicious Muhurat",
     },
   },
@@ -162,37 +162,37 @@ const WHY_CHOOSE_ITEMS: {
   title: LocalizedString;
 }[] = [
   {
-    icon: "🛡️",
+    icon: "ðŸ›¡ï¸",
     title: {
-      hi: "अनुभवी पंडित जी द्वारा विधि-विधान",
+      hi: "à¤…à¤¨à¥à¤­à¤µà¥€ à¤ªà¤‚à¤¡à¤¿à¤¤ à¤œà¥€ à¤¦à¥à¤µà¤¾à¤°à¤¾ à¤µà¤¿à¤§à¤¿-à¤µà¤¿à¤§à¤¾à¤¨",
       en: "Vedic Vidhi by Experienced Pandit Ji",
     },
   },
   {
-    icon: "🏛️",
+    icon: "ðŸ›ï¸",
     title: {
-      hi: "प्राचीन एवं सिद्ध मंदिर परिसर",
+      hi: "à¤ªà¥à¤°à¤¾à¤šà¥€à¤¨ à¤à¤µà¤‚ à¤¸à¤¿à¤¦à¥à¤§ à¤®à¤‚à¤¦à¤¿à¤° à¤ªà¤°à¤¿à¤¸à¤°",
       en: "Ancient Sacred Temple Premises",
     },
   },
   {
-    icon: "🙏",
+    icon: "ðŸ™",
     title: {
-      hi: "संपूर्ण श्रद्धा और समर्पण भावना",
+      hi: "à¤¸à¤‚à¤ªà¥‚à¤°à¥à¤£ à¤¶à¥à¤°à¤¦à¥à¤§à¤¾ à¤”à¤° à¤¸à¤®à¤°à¥à¤ªà¤£ à¤­à¤¾à¤µà¤¨à¤¾",
       en: "Complete Faith & Devotion",
     },
   },
   {
-    icon: "✨",
+    icon: "âœ¨",
     title: {
-      hi: "सुलभ एवं सरल बुकिंग प्रक्रिया",
+      hi: "à¤¸à¥à¤²à¤­ à¤à¤µà¤‚ à¤¸à¤°à¤² à¤¬à¥à¤•à¤¿à¤‚à¤— à¤ªà¥à¤°à¤•à¥à¤°à¤¿à¤¯à¤¾",
       en: "Simple & Transparent Booking",
     },
   },
   {
-    icon: "ॐ",
+    icon: "à¥",
     title: {
-      hi: "सभी के लिए समर्पित सेवा",
+      hi: "à¤¸à¤­à¥€ à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¤®à¤°à¥à¤ªà¤¿à¤¤ à¤¸à¥‡à¤µà¤¾",
       en: "Dedicated Service for All",
     },
   },
@@ -215,7 +215,7 @@ function SafePujaThumb({
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#FFE5A8] via-[#FFF4DC] to-[#FFD275] p-3 text-center text-temple-maroon ${className}`}
       >
         <span className="font-hindi text-2xl font-bold text-temple-saffron-dark">
-          ॐ
+          à¥
         </span>
         <span className="mt-1 line-clamp-1 text-[11px] font-semibold">
           {alt}
@@ -248,21 +248,21 @@ export default function PujaAndHavanPage() {
           <div className="text-center lg:col-span-7 lg:text-left">
             <p className="font-hindi text-xs font-bold text-temple-saffron-dark sm:text-sm">
               {t({
-                hi: "— ॥ पूजा एवं सेवाएं ॥ —",
-                en: "— || Puja & Havan Services || —",
+                hi: "â€” à¥¥ à¤ªà¥‚à¤œà¤¾ à¤à¤µà¤‚ à¤¸à¥‡à¤µà¤¾à¤à¤‚ à¥¥ â€”",
+                en: "â€” || Puja & Havan Services || â€”",
               })}
             </p>
 
             <h1 className="mt-1 font-hindi text-3xl font-bold leading-normal text-temple-maroon sm:text-5xl">
               {t({
-                hi: "हमारी पूजा सेवाएं",
+                hi: "à¤¹à¤®à¤¾à¤°à¥€ à¤ªà¥‚à¤œà¤¾ à¤¸à¥‡à¤µà¤¾à¤à¤‚",
                 en: "Puja Services & Havan Packages",
               })}
             </h1>
 
             <p className="mt-1.5 font-hindi text-xs font-bold leading-relaxed text-temple-text/90 sm:text-base">
               {t({
-                hi: "माँ बगलामुखी की कृपा से सभी पूजा-अनुष्ठान एवं हवन विधि-विधान के साथ संपन्न कराए जाते हैं।",
+                hi: "à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤•à¥€ à¤•à¥ƒà¤ªà¤¾ à¤¸à¥‡ à¤¸à¤­à¥€ à¤ªà¥‚à¤œà¤¾-à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨ à¤à¤µà¤‚ à¤¹à¤µà¤¨ à¤µà¤¿à¤§à¤¿-à¤µà¤¿à¤§à¤¾à¤¨ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤¸à¤‚à¤ªà¤¨à¥à¤¨ à¤•à¤°à¤¾à¤ à¤œà¤¾à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤",
                 en: "All Puja rituals and Havans at Maa Baglamukhi Temple, Nalkheda are performed with traditional Vedic vidhi.",
               })}
             </p>
@@ -274,8 +274,8 @@ export default function PujaAndHavanPage() {
               >
                 <span>
                   {t({
-                    hi: "प्रमुख पूजा सेवाएं →",
-                    en: "Major Puja Services →",
+                    hi: "à¤ªà¥à¤°à¤®à¥à¤– à¤ªà¥‚à¤œà¤¾ à¤¸à¥‡à¤µà¤¾à¤à¤‚ â†’",
+                    en: "Major Puja Services â†’",
                   })}
                 </span>
               </a>
@@ -283,8 +283,8 @@ export default function PujaAndHavanPage() {
                 href="#havan-package"
                 className="inline-flex items-center gap-1.5 rounded-full border border-temple-saffron bg-white px-5 py-2 text-xs font-bold text-temple-maroon transition hover:bg-temple-card sm:text-sm"
               >
-                <span>🔥</span>
-                <span>{t({ hi: "हवन पैकेज", en: "Havan Packages" })}</span>
+                <span>ðŸ”¥</span>
+                <span>{t({ hi: "à¤¹à¤µà¤¨ à¤ªà¥ˆà¤•à¥‡à¤œ", en: "Havan Packages" })}</span>
               </a>
             </div>
           </div>
@@ -311,14 +311,14 @@ export default function PujaAndHavanPage() {
         <section id="puja-seva" className="scroll-mt-24">
           <div className="flex items-center justify-center gap-2 text-center sm:gap-3">
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <h2 className="font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-3xl">
               {t({
-                hi: "॥ हमारी प्रमुख पूजा सेवाएं ॥",
+                hi: "à¥¥ à¤¹à¤®à¤¾à¤°à¥€ à¤ªà¥à¤°à¤®à¥à¤– à¤ªà¥‚à¤œà¤¾ à¤¸à¥‡à¤µà¤¾à¤à¤‚ à¥¥",
                 en: "|| Major Puja Services ||",
               })}
             </h2>
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
           </div>
 
@@ -352,7 +352,7 @@ export default function PujaAndHavanPage() {
                     className="inline-flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#E57C0E] via-temple-saffron to-temple-gold px-4 py-1.5 text-xs font-bold text-white shadow-2xs transition hover:brightness-95 sm:px-5 sm:py-2"
                   >
                     <span>
-                      {t({ hi: "बुक करें →", en: "Book Now →" })}
+                      {t({ hi: "à¤¬à¥à¤• à¤•à¤°à¥‡à¤‚ â†’", en: "Book Now â†’" })}
                     </span>
                   </a>
                 </div>
@@ -365,14 +365,14 @@ export default function PujaAndHavanPage() {
         <section id="havan-package" className="mt-14 scroll-mt-24">
           <div className="flex items-center justify-center gap-2 text-center sm:gap-3">
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
-            <span className="text-temple-saffron">🔥</span>
+            <span className="text-temple-saffron">ðŸ”¥</span>
             <h2 className="font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-3xl">
               {t({
-                hi: "॥ हवन सेवाएं एवं पैकेज ॥",
+                hi: "à¥¥ à¤¹à¤µà¤¨ à¤¸à¥‡à¤µà¤¾à¤à¤‚ à¤à¤µà¤‚ à¤ªà¥ˆà¤•à¥‡à¤œ à¥¥",
                 en: "|| Havan Packages ||",
               })}
             </h2>
-            <span className="text-temple-saffron">🔥</span>
+            <span className="text-temple-saffron">ðŸ”¥</span>
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
           </div>
 
@@ -385,14 +385,14 @@ export default function PujaAndHavanPage() {
         <section className="mt-14">
           <div className="flex items-center justify-center gap-2 text-center sm:gap-3">
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <h2 className="font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-3xl">
               {t({
-                hi: "॥ पूजा बुकिंग की आसान प्रक्रिया ॥",
+                hi: "à¥¥ à¤ªà¥‚à¤œà¤¾ à¤¬à¥à¤•à¤¿à¤‚à¤— à¤•à¥€ à¤†à¤¸à¤¾à¤¨ à¤ªà¥à¤°à¤•à¥à¤°à¤¿à¤¯à¤¾ à¥¥",
                 en: "|| Simple Booking Process ||",
               })}
             </h2>
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
           </div>
 
@@ -423,14 +423,14 @@ export default function PujaAndHavanPage() {
         <section className="mt-14">
           <div className="flex items-center justify-center gap-2 text-center sm:gap-3">
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <h2 className="font-hindi text-xl font-bold leading-normal text-temple-maroon sm:text-3xl">
               {t({
-                hi: "॥ हमारी सेवाएं क्यों चुनें? ॥",
+                hi: "à¥¥ à¤¹à¤®à¤¾à¤°à¥€ à¤¸à¥‡à¤µà¤¾à¤à¤‚ à¤•à¥à¤¯à¥‹à¤‚ à¤šà¥à¤¨à¥‡à¤‚? à¥¥",
                 en: "|| Why Choose Our Services? ||",
               })}
             </h2>
-            <span className="text-temple-saffron">🪷</span>
+            <span className="text-temple-saffron">ðŸª·</span>
             <span className="hidden h-0.5 w-12 bg-temple-gold sm:inline-block" />
           </div>
 
@@ -460,8 +460,8 @@ export default function PujaAndHavanPage() {
               <WhatsAppIcon className="h-5 w-5" />
               <span>
                 {t({
-                  hi: "WhatsApp से अभी बुक करें →",
-                  en: "Book Now on WhatsApp →",
+                  hi: "WhatsApp à¤¸à¥‡ à¤…à¤­à¥€ à¤¬à¥à¤• à¤•à¤°à¥‡à¤‚ â†’",
+                  en: "Book Now on WhatsApp â†’",
                 })}
               </span>
             </a>
@@ -470,7 +470,7 @@ export default function PujaAndHavanPage() {
               href={`tel:${PANDIT_INFO.primaryPhone}`}
               className="text-xs font-bold text-temple-maroon hover:text-temple-saffron-dark sm:text-sm"
             >
-              📞 {t(UI_LABELS.callNow)}: {PANDIT_INFO.displayPrimaryPhone}
+              ðŸ“ž {t(UI_LABELS.callNow)}: {PANDIT_INFO.displayPrimaryPhone}
             </a>
           </div>
         </section>

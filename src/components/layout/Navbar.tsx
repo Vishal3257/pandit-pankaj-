@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -38,7 +38,7 @@ export function Navbar() {
             />
           ) : (
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-temple-gold bg-temple-saffron font-hindi text-base font-bold text-white sm:h-12 sm:w-12 sm:text-lg">
-              ॐ
+              à¥
             </div>
           )}
 
@@ -57,7 +57,7 @@ export function Navbar() {
           {navItems.map((item) => {
             const active =
               pathname === item.href ||
-              (item.href === "/mandir" && pathname === "/havan");
+              (item.href === "/mandir" && pathname === "/services");
             return (
               <Link
                 key={item.href}
@@ -126,7 +126,7 @@ export function Navbar() {
             aria-label="Toggle Menu"
             aria-expanded={open}
           >
-            <span className="text-base leading-none">{open ? "✕" : "☰"}</span>
+            <span className="text-base leading-none">{open ? "âœ•" : "â˜°"}</span>
           </button>
         </div>
       </div>
@@ -136,7 +136,7 @@ export function Navbar() {
         <div className="border-t border-temple-border bg-temple-surface px-3.5 py-4 lg:hidden">
           <div className="mb-3 flex items-center justify-between rounded-xl border border-temple-border bg-temple-card px-3 py-2">
             <span className="text-xs font-bold text-temple-maroon">
-              {locale === "hi" ? "भाषा / Language:" : "Language / भाषा:"}
+              {locale === "hi" ? "à¤­à¤¾à¤·à¤¾ / Language:" : "Language / à¤­à¤¾à¤·à¤¾:"}
             </span>
             <LanguageSwitcher />
           </div>
@@ -145,7 +145,7 @@ export function Navbar() {
             {navItems.map((item) => {
               const active =
                 pathname === item.href ||
-                (item.href === "/mandir" && pathname === "/havan");
+                (item.href === "/mandir" && pathname === "/services");
               return (
                 <Link
                   key={item.href}

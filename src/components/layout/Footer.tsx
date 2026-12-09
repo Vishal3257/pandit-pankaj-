@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -19,7 +19,7 @@ export function Footer() {
   const quickLinks = [
     { href: "/", label: UI_LABELS.nav.home },
     { href: "/about", label: UI_LABELS.nav.about },
-    { href: "/puja-havan", label: { hi: "पूजा एवं हवन", en: "Puja & Havan" } },
+    { href: "/services", label: { hi: "à¤ªà¥‚à¤œà¤¾ à¤à¤µà¤‚ à¤¹à¤µà¤¨", en: "Puja & Havan" } },
     { href: "/mandir", label: UI_LABELS.nav.mandir },
     { href: "/gallery", label: UI_LABELS.nav.gallery },
     { href: "/testimonials", label: UI_LABELS.nav.testimonials },
@@ -37,7 +37,7 @@ export function Footer() {
             </p>
             <p className="mt-0.5 font-hindi text-base font-bold text-temple-maroon sm:text-lg">
               {t({
-                hi: "पूजा, हवन एवं शुभ मुहूर्त मार्गदर्शन के लिए संपर्क करें",
+                hi: "à¤ªà¥‚à¤œà¤¾, à¤¹à¤µà¤¨ à¤à¤µà¤‚ à¤¶à¥à¤­ à¤®à¥à¤¹à¥‚à¤°à¥à¤¤ à¤®à¤¾à¤°à¥à¤—à¤¦à¤°à¥à¤¶à¤¨ à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¤‚à¤ªà¤°à¥à¤• à¤•à¤°à¥‡à¤‚",
                 en: "Connect for Puja, Havan & Muhurat Guidance",
               })}
             </p>
@@ -58,7 +58,7 @@ export function Footer() {
               href={`tel:${PANDIT_INFO.primaryPhone}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-temple-saffron bg-temple-card px-4 py-2 text-xs font-bold text-temple-maroon transition hover:bg-temple-surface sm:text-sm"
             >
-              <span>📞</span>
+              <span>ðŸ“ž</span>
               <span>{t(UI_LABELS.callNow)}</span>
             </a>
           </div>
@@ -78,7 +78,7 @@ export function Footer() {
                 />
               ) : (
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-temple-gold bg-temple-saffron font-hindi text-lg font-bold text-white">
-                  ॐ
+                  à¥
                 </div>
               )}
 
@@ -94,7 +94,7 @@ export function Footer() {
 
             <p className="mt-3 text-xs leading-relaxed text-temple-text/85 sm:text-sm">
               {t({
-                hi: "नलखेड़ा (जिला आगर मालवा, म.प्र.) में वैदिक विधि-विधान से माँ बगलामुखी पूजा, हवन, विशेष अनुष्ठान एवं जन्मकुंडली/मुहूर्त मार्गदर्शन।",
+                hi: "à¤¨à¤²à¤–à¥‡à¤¡à¤¼à¤¾ (à¤œà¤¿à¤²à¤¾ à¤†à¤—à¤° à¤®à¤¾à¤²à¤µà¤¾, à¤®.à¤ªà¥à¤°.) à¤®à¥‡à¤‚ à¤µà¥ˆà¤¦à¤¿à¤• à¤µà¤¿à¤§à¤¿-à¤µà¤¿à¤§à¤¾à¤¨ à¤¸à¥‡ à¤®à¤¾à¤ à¤¬à¤—à¤²à¤¾à¤®à¥à¤–à¥€ à¤ªà¥‚à¤œà¤¾, à¤¹à¤µà¤¨, à¤µà¤¿à¤¶à¥‡à¤· à¤…à¤¨à¥à¤·à¥à¤ à¤¾à¤¨ à¤à¤µà¤‚ à¤œà¤¨à¥à¤®à¤•à¥à¤‚à¤¡à¤²à¥€/à¤®à¥à¤¹à¥‚à¤°à¥à¤¤ à¤®à¤¾à¤°à¥à¤—à¤¦à¤°à¥à¤¶à¤¨à¥¤",
                 en: "Traditional Vedic Baglamukhi Puja, Havan, special rituals, and Muhurat guidance at Nalkheda (Dist. Agar Malwa, M.P.).",
               })}
             </p>
@@ -103,7 +103,7 @@ export function Footer() {
           {/* Column 2: Quick Links */}
           <div className="md:col-span-3">
             <h3 className="font-hindi text-base font-bold text-temple-maroon">
-              {t({ hi: "त्वरित लिंक", en: "Quick Links" })}
+              {t({ hi: "à¤¤à¥à¤µà¤°à¤¿à¤¤ à¤²à¤¿à¤‚à¤•", en: "Quick Links" })}
             </h3>
             <ul className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs font-medium text-temple-maroon sm:text-sm md:grid-cols-1">
               {quickLinks.map((link) => (
@@ -122,18 +122,18 @@ export function Footer() {
           {/* Column 3: Contact & Social */}
           <div className="md:col-span-4">
             <h3 className="font-hindi text-base font-bold text-temple-maroon">
-              {t({ hi: "संपर्क विवरण", en: "Contact Details" })}
+              {t({ hi: "à¤¸à¤‚à¤ªà¤°à¥à¤• à¤µà¤¿à¤µà¤°à¤£", en: "Contact Details" })}
             </h3>
 
             <div className="mt-2.5 space-y-2 text-xs text-temple-text/90 sm:text-sm">
               <p>
-                📍{" "}
+                ðŸ“{" "}
                 <span className="font-semibold text-temple-maroon">
                   {t(PANDIT_INFO.templeName)}, {t(PANDIT_INFO.location)}
                 </span>
               </p>
               <p>
-                📞{" "}
+                ðŸ“ž{" "}
                 <a
                   href={`tel:${PANDIT_INFO.primaryPhone}`}
                   className="font-bold text-temple-maroon hover:text-temple-saffron-dark"
@@ -142,7 +142,7 @@ export function Footer() {
                 </a>
               </p>
               <p>
-                📞{" "}
+                ðŸ“ž{" "}
                 <a
                   href={`tel:${PANDIT_INFO.secondaryPhone}`}
                   className="font-semibold text-temple-maroon hover:text-temple-saffron-dark"
@@ -179,13 +179,13 @@ export function Footer() {
         {/* Bottom Copyright & Credit Line */}
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-temple-border pt-4 pr-12 text-center text-xs text-temple-text/80 sm:flex-row sm:pr-14 sm:text-left">
           <p className="font-hindi font-semibold text-temple-maroon">
-            {t(UI_LABELS.jaiMataDi)} — {t(PANDIT_INFO.name)}
+            {t(UI_LABELS.jaiMataDi)} â€” {t(PANDIT_INFO.name)}
           </p>
 
           <p>
             {`Copyright ${currentYear} - `}
             {t({
-              hi: "सर्वाधिकार सुरक्षित",
+              hi: "à¤¸à¤°à¥à¤µà¤¾à¤§à¤¿à¤•à¤¾à¤° à¤¸à¥à¤°à¤•à¥à¤·à¤¿à¤¤",
               en: "All rights reserved",
             })}{" "}
             <span className="mx-1.5">|</span>

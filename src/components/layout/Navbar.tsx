@@ -107,6 +107,36 @@ export function Navbar() {
       {/* Mobile Menu */}
       {menuOpen && (
         <div className="border-t border-temple-border bg-[#FFFDF7] px-4 py-3 lg:hidden">
+          <div className="mb-3 flex items-center justify-between rounded-xl border border-temple-border bg-[#FFF6DC] px-3 py-2">
+            <span className="font-hindi text-xs font-bold text-temple-maroon">
+              {t({ hi: "भाषा / Language:", en: "Language / भाषा:" })}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setLocale("hi")}
+                className={`rounded-lg px-2.5 py-1 font-hindi text-xs font-bold ${
+                  locale === "hi"
+                    ? "bg-temple-maroon text-white"
+                    : "bg-white text-temple-maroon"
+                }`}
+              >
+                हिन्दी
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocale("en")}
+                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                  locale === "en"
+                    ? "bg-temple-maroon text-white"
+                    : "bg-white text-temple-maroon"
+                }`}
+              >
+                English
+              </button>
+            </div>
+          </div>
+
           <nav className="flex flex-col space-y-1">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;
@@ -117,7 +147,7 @@ export function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   className={`rounded-xl px-3 py-2 font-hindi text-sm font-bold ${
                     isActive
-                      ? "bg-temple-maroon text-white"
+                      ? "bg-temple-saffron text-white"
                       : "text-temple-maroon hover:bg-[#FFF3D1]"
                   }`}
                 >
